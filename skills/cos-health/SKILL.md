@@ -125,7 +125,7 @@ Map: [[Home]]
 - Short bullets, paths only, no note contents: broken frontmatter, unknown types, broken links, inbox older than 14 days, orphans, **This vault's checks**, views, missing-property counts.
 
 Checker before: E errors, W warnings · after: E errors, W warnings
-Pull request: <fill in after step 6, or "branch soii/health-YYYY-MM-DD">
+Pull request: PR_URL_PLACEHOLDER
 ```
 
 Paths, key names and short property values only. Do not paste note contents or quote `CRITICAL_FACTS.md` / `SOUL.md`. Commit this note on its own: `cos-health: updates note (<date>)`.
@@ -143,7 +143,7 @@ First look for an **open** PR titled `Vault health — …` (`gh pr list --state
 git -C "$VAULT" push -u origin HEAD
 ```
 
-Use `gh pr create` if available, otherwise the session's GitHub tool. Body:
+Use `gh pr create` if available, otherwise the session's GitHub tool (in a cloud session GraphQL is blocked: push the branch, then `gh api repos/westsoever/cos/pulls -f title=… -f head=… -f base=main -f body=…`). **Then replace `PR_URL_PLACEHOLDER` in the Updates note with the PR URL (or the branch name when there is no PR), commit `cos-health: link PR in updates note` and push.** Never leave the placeholder in the note. Body:
 
 ```markdown
 ## Fixed (N notes)
