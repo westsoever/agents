@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-27 17:45",
+ "generated": "2026-11-29 11:22",
  "source": "~/.agents/skills",
- "count": 77,
+ "count": 78,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
  "skills": [
   {
@@ -57,6 +57,12 @@
    "description": "Recap what was just explained in plain, no-jargon, no-fluff language — tailored for ADHD",
    "manual": false,
    "path": "~/.agents/skills/clairy"
+  },
+  {
+   "name": "clutterless",
+   "description": "Clutter review of Lennert's whole Asana task list (My Tasks). Builds a short goals brief from the COS vault and has Lennert confirm it, then judges every open task on its own in a fresh, isolated subagent that sees only that one task and the goals brief (no session history, no other tasks), so each verdict is \"does this truly move my goals?\" and not \"does this fit what we were just talking about?\". Verdicts are keep, drop or reprioritise, with a one-line reason; a separate pass flags duplicates. Shows one approval list and changes nothing in Asana until Lennert approves; approved drops are completed with a `Dropped: <reason>` comment, never deleted. Use when Lennert types /clutterless, or asks to \"declutter my tasks\", \"cut my task list down\", \"review every task against my goals\", or \"which tasks can go\".",
+   "manual": true,
+   "path": "~/.agents/skills/clutterless"
   },
   {
    "name": "cmux",
