@@ -1,6 +1,6 @@
 ---
 name: cos-health
-description: "Weekly health check for the COS vault (westsoever/cos), the vault's own version of soii-health. Runs soii's checker, fixes the safe mechanical problems (broken frontmatter syntax, enum case, ISO dates, missing type) on a branch, fills the documented properties on notes added or changed since the last run, runs the vault's own checks from .claude/soii-health.local.md, writes an overview note to 00-Inbox/Updates/, and opens one pull request on the vault repo (never pushes to main). Runs every Monday as a claude.ai routine; also use it when the owner types /cos-health or asks for a vault health check."
+description: "Weekly health check for the COS vault (westsoever/cos), the vault's own version of soii-health. Runs soii's checker, fixes the safe mechanical problems (broken frontmatter syntax, enum case, ISO dates, missing type) on a branch, fills the documented properties on notes added or changed since the last run, runs the vault's own checks from .claude/soii-health.local.md, writes an overview note to 00-Inbox/Updates/, and opens one pull request on the vault repo (never pushes to main). Runs every Sunday morning as a claude.ai routine; also use it when the owner types /cos-health or asks for a vault health check."
 ---
 
 # COS vault health
@@ -52,7 +52,7 @@ Read-only. `$SOII/docs/frontmatter.md` is the field reference. Old gaps in the *
 
 ## 3b. This vault's own checks (report only)
 
-Read `$VAULT/.claude/soii-health.local.md` and run every check it describes (contradictions with `CRITICAL_FACTS.md` and `SOUL.md`, stale projects, inbox older than 7 days, PARA structure, maps, known exceptions). Report only; never edit notes for these. Findings go under **This vault's checks**. A check you cannot run is reported as "couldn't run: <check>, <why>". Never quote the private files (`CRITICAL_FACTS.md`, `SOUL.md`) in the report, the note or the PR.
+Read `$VAULT/.claude/soii-health.local.md` and run **every** check it describes. In the weekly routine none may be skipped: the contradictions, stale-project, map and PARA checks, the views check (3c) and the stale-people check (3) all run every time. Say "couldn't run" only for a real blocker (a file missing), never for effort or time (contradictions with `CRITICAL_FACTS.md` and `SOUL.md`, stale projects, inbox older than 7 days, PARA structure, maps, known exceptions). Report only; never edit notes for these. Findings go under **This vault's checks**. A check you cannot run is reported as "couldn't run: <check>, <why>". Never quote the private files (`CRITICAL_FACTS.md`, `SOUL.md`) in the report, the note or the PR.
 
 ## 3c. Views (report only)
 
@@ -60,10 +60,10 @@ Run `soii view list --json`. Report every entry in `empty` and every pair in `si
 
 ## 4. Fix only what is safe
 
-Branch first. In the cloud the branch must start with `claude/` (the routine can only push those):
+Branch first (same name the earlier weekly runs used, so the SINCE lookup stays continuous):
 
 ```bash
-git -C "$VAULT" switch -c claude/cos-health-$(date +%F)
+git -C "$VAULT" switch -c soii/health-$(date +%F)
 ```
 
 **Fix** (frontmatter only, smallest edit, one note at a time):
@@ -83,7 +83,7 @@ git -C "$VAULT" switch -c claude/cos-health-$(date +%F)
 
 Only notes added or changed since the previous run; old notes stay as they are.
 
-1. **SINCE** = date of the previous run: the newest date in the names of `claude/cos-health-*` and `soii/health-*` branches (local and remote) and in titles of PRs/issues called `Vault health — YYYY-MM-DD` (`gh pr list --state all --search 'Vault health in:title'`). Ignore today's. None found: 7 days ago.
+1. **SINCE** = date of the previous run: the newest date in the names of `soii/health-*` branches (local and remote) and in titles of PRs/issues called `Vault health — YYYY-MM-DD` (`gh pr list --state all --search 'Vault health in:title'`). Ignore today's. None found: 7 days ago.
 2. List the files (`git fetch --unshallow` first in the cloud):
 
    ```bash
@@ -125,7 +125,7 @@ Map: [[Home]]
 - Short bullets, paths only, no note contents: broken frontmatter, unknown types, broken links, inbox older than 14 days, orphans, **This vault's checks**, views, missing-property counts.
 
 Checker before: E errors, W warnings · after: E errors, W warnings
-Pull request: <fill in after step 6, or "branch claude/cos-health-YYYY-MM-DD">
+Pull request: <fill in after step 6, or "branch soii/health-YYYY-MM-DD">
 ```
 
 Paths, key names and short property values only. Do not paste note contents or quote `CRITICAL_FACTS.md` / `SOUL.md`. Commit this note on its own: `cos-health: updates note (<date>)`.
@@ -162,4 +162,4 @@ Reply with the PR link (or branch name) and the before/after checker counts. Not
 
 ## The weekly routine
 
-Runs on claude.ai as the scheduled task **cos-health weekly** (Mondays 07:00 Europe/Copenhagen winter time, `0 6 * * 1` UTC) on `westsoever/cos` plus `westsoever/agents`. It needs GitHub access to `westsoever/cos` to push a `claude/…` branch and open the PR. Manage it at https://claude.ai/code/routines. Debug a run with the `/schedule` skill (`list_runs`, `get_run_log`).
+Runs on claude.ai as the scheduled task **cos-health (weekly)**, every Sunday 08:00 Europe/Copenhagen (`CRON_TZ=Europe/Copenhagen 0 8 * * 0`), with `westsoever/cos` (the vault) and `westsoever/agents` (this skill) as sources. It needs GitHub access to `westsoever/cos` to push the branch and open the PR. It replaced the older `soii health (cos)` routine, which ran soii's generic skill. Manage it at https://claude.ai/code/routines; debug a run with the `/schedule` skill (`list_runs`, `get_run_log`).
