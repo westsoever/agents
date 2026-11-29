@@ -44,7 +44,7 @@ Everything else is reviewed, `owner: me` and `owner: agents` alike.
 For each task, one **fresh** subagent. Rules:
 
 - Use the Agent tool with `subagent_type: "bulk-reader"` (read-only) and `model: "haiku"`. **Never** `subagent_type: "fork"`: a fork inherits this session, which defeats the point.
-- The prompt holds only: the reviewer instructions below, the confirmed goals brief, today's date, and this one task (number and name, due date, the full notes). Nothing else: no other tasks, no comments from this session, no earlier triage verdicts, no opinion of yours.
+- The prompt holds only: the reviewer instructions below, the confirmed goals brief, today's date, and this one task (number and name, due date, current priority from the status line, and the notes with the status line and any `Triage: Q<n> · ...` line removed). Nothing else: no other tasks, no comments from this session, no earlier triage verdicts, no opinion of yours.
 - Tell it to use no tools and answer from the prompt alone.
 - Launch in parallel waves of up to 10 in one message, with `run_in_background: true`; start the next wave as the previous one reports. Don't poll.
 
@@ -75,9 +75,11 @@ Then the "not reviewed" list and the counts (n reviewed, n keep, n drop, n repri
 
 Lennert's approval in this session covers his own `owner: me` tasks too. That is a deliberate exception to the AGENTS.md rule that agents only comment on his tasks, and it holds only for the numbers he approved in step 5.
 
+Approval can come long after step 2, and routines or other agents edit tasks in between. Right before writing, `get_task` each approved task again. Skip it, and list it in the report, if it is completed, now `status: doing`, or its status line changed since step 2. Edit the status line in the freshly read notes, never in the step 2 copy.
+
 - **Drop** (AGENTS.md: dropped = completed with a comment): first `add_comment(task, "Dropped: <reason> — clutterless review, approved by Lennert <date>. — clutterless")`, then `update_tasks` with `completed: true`.
 - **Duplicate**: comment on the keeper `Duplicate NNNN dropped in favour of this task. — clutterless`, then drop the duplicate as above with `Dropped: duplicate of <keeper number>`.
-- **Reprioritise**: edit only the `priority:` value in the status line (the first notes line); keep the rest of the notes byte for byte. Comment `Priority <old> → <new>: <reason>. — clutterless`.
+- **Reprioritise**: edit only the `priority:` value in the status line (the first notes line); keep the rest of the notes byte for byte. If the task carries Asana's enum custom field `Priority` (read it with `opt_fields: "custom_fields.gid,custom_fields.name,custom_fields.enum_options.gid,custom_fields.enum_options.name"`; never create the field or hard-code gids), set it too, as `/cos-unbox` does: 1 → `High`, 2 → `Medium`, 3 and 4 → `Low`. Comment `Priority <old> → <new>: <reason>. — clutterless`.
 - **Keep**: no change, no comment.
 
 Never delete, rename, renumber, reassign or move a task, and never change `owner:`. At most 50 tasks per `update_tasks` call.
