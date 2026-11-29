@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29 13:57",
+ "generated": "2026-11-29 13:58",
  "source": "~/.agents/skills",
  "count": 79,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
@@ -96,7 +96,7 @@
   },
   {
    "name": "cos-health",
-   "description": "Weekly health check for the COS vault (westsoever/cos), the vault's own version of soii-health. Runs soii's checker, fixes the safe mechanical problems (broken frontmatter syntax, enum case, ISO dates, missing type) on a branch, fills the documented properties on notes added or changed since the last run, runs the vault's own checks from .claude/soii-health.local.md, writes an overview note to 00-Inbox/Updates/, and opens one pull request on the vault repo (never pushes to main). Runs every Monday as a claude.ai routine; also use it when the owner types /cos-health or asks for a vault health check.",
+   "description": "Weekly health check for the COS vault (westsoever/cos), the vault's own version of soii-health. Runs soii's checker, fixes the safe mechanical problems (broken frontmatter syntax, enum case, ISO dates, missing type) on a branch, fills the documented properties on notes added or changed since the last run, runs the vault's own checks from .claude/soii-health.local.md, writes an overview note to 00-Inbox/Updates/, and opens one pull request on the vault repo (never pushes to main). Runs every Sunday morning as a claude.ai routine; also use it when the owner types /cos-health or asks for a vault health check.",
    "manual": false,
    "path": "~/.agents/skills/cos-health"
   },
