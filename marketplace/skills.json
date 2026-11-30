@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-29 13:58",
+ "generated": "2026-11-30 22:12",
  "source": "~/.agents/skills",
- "count": 79,
+ "count": 80,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
  "skills": [
   {
@@ -465,6 +465,12 @@
    "description": "Postgres best practices maintained by Supabase, for Postgres running anywhere. Load this skill BEFORE writing or changing anything that lives in a Postgres database: creating or altering tables and columns (including choosing column types), schema design, migrations and declarative schema files, RLS policies and the tests that verify them, indexes, triggers, database functions, queues and scheduled jobs (pg_cron, pgmq), vector/semantic search (pgvector), and restoring dumps (pg_restore) or importing data. Also load it when diagnosing slow queries, high CPU, timeouts, EXPLAIN plans, connection exhaustion, locking, bloat, or rows visible to the wrong user or tenant. This is not just a performance guide — schema, migration, security, and SQL authoring tasks need these rules too, even for a one-column change or a single query.",
    "manual": false,
    "path": "~/.agents/skills/supabase-postgres-best-practices"
+  },
+  {
+   "name": "tamari-release",
+   "description": "Maintainers only. Cuts a Tamari shell release from the private dev repo tamari-studio/tamaridev to the public repo tamari-studio/tamari, step by step, following tamaridev's docs/releasing.md. Checks main is clean, green and unmoved, flags migrations, picks the version, lands the CHANGELOG through a PR, exports the snapshot with scripts/publish-public.ts (secret and internal-name scan), has the owner push the public commit and tag, and then moves the org twins (technobbq/tamari, which deploys misobbq.vercel.app) to the new pin. Asks for a clear yes before each step that others can see. Use when the owner says \"release tamari\", \"cut a tamari release\", \"tag a new tamari version\", \"ship tamari vX.Y.Z\", \"get this change onto misobbq\", or types /tamari-release.",
+   "manual": false,
+   "path": "~/.agents/skills/tamari-release"
   },
   {
    "name": "task-prd-creator",
