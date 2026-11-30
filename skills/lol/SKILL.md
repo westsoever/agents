@@ -64,6 +64,12 @@ For each top-level item, before splitting it into steps:
    `##` section per goal (create the file if needed; update the goal's section if it exists). If
    the goal has no repo, ask the owner where it lives. Don't commit or push unless the owner asks
    or the repo's rules say to.
+   Then register the file so the agent terminal's `/LOL` view lists it: add its absolute path to
+   `~/.agent/lol.txt` (one path per line) unless it is there already:
+   `p="$(cd "$(dirname listsoflists.md)" && pwd)/listsoflists.md"; grep -qxF "$p" ~/.agent/lol.txt 2>/dev/null || echo "$p" >> ~/.agent/lol.txt`
+   Do this every time you write or update a listsoflists.md, also for older lists. In `/LOL` the
+   owner ticks boxes and edits the file, so keep one `##` heading per goal (each is one list there)
+   and the boxes as `- [ ]`, `- [/]`, `- [x]`; re-read the file before you change it.
 6. **Report back** in a few lines: where the list is, "Start here", and the open questions. Don't
    paste the whole list into the chat.
 
