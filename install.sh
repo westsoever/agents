@@ -38,4 +38,29 @@ for s in "$repo"/skills/*/; do
 done
 echo "skills: $linked newly linked"
 
+# Claude Code plugins live outside this repo; install the ones every machine needs.
+# Format: <plugin>@<marketplace> <marketplace GitHub repo>
+plugins=(
+  "pstack@cursor-plugins cursor/plugins"
+)
+if command -v claude >/dev/null 2>&1; then
+  installed="$(claude plugin list 2>/dev/null || true)"
+  for entry in "${plugins[@]}"; do
+    read -r plugin market_repo <<<"$entry"
+    if grep -q "$plugin" <<<"$installed"; then
+      echo "ok: plugin $plugin"
+      continue
+    fi
+    claude plugin marketplace add "$market_repo" >/dev/null 2>&1 || true
+    if claude plugin install "$plugin" --scope user; then
+      echo "installed plugin: $plugin (restart Claude Code to load it)"
+    else
+      echo "warn: could not install plugin $plugin" >&2
+      status=1
+    fi
+  done
+else
+  echo "warn: claude CLI not found, skipped plugins" >&2
+fi
+
 exit $status
