@@ -16,6 +16,9 @@ Before passing a blocker or status on to the owner or a subagent, re-fetch it (t
 ## Do it yourself, don't hand steps back
 If a step is part of the task and you have the means, such as a token in `.env`/`.env.local`, a runner script, or a migration to apply, run it instead of asking the owner to. Repo rules on what needs approval still apply.
 
+## Full file paths
+Whenever you name a local file or folder to the owner, write its full path from the home folder, e.g. `~/git/technobbq/miso-workspace/listsoflists.md`, never the project-relative one (`miso-workspace/listsoflists.md` or `listsoflists.md`). It applies to every reply, report and handoff, and to paths inside notes you write for the owner to open. Paths in code, commands and a repo's own docs stay as that file needs them.
+
 ## "The previous session"
 When the owner refers to an earlier session, find it before asking: search `~/.claude/projects/*/*.jsonl` (`session-search` skill) and `~/.agent/sessions/*/{STATE,NEXT}.md`.
 
