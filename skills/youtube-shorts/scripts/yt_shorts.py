@@ -191,7 +191,7 @@ def cmd_upload(args) -> None:
     if len(args.description) > 5000:
         die("description longer than 5000 characters")
 
-    status = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": bool(args.synthetic)}
+    status = {"selfDeclaredMadeForKids": bool(args.made_for_kids), "containsSyntheticMedia": bool(args.synthetic)}
     publish_at = None
     if args.now:
         status["privacyStatus"] = "public"
@@ -259,6 +259,8 @@ def main() -> None:
     u.add_argument("--audio-language", default="en-US")
     u.add_argument("--synthetic", action="store_true",
                    help="disclose realistic altered/synthetic content (YouTube requires it for realistic AI content)")
+    u.add_argument("--made-for-kids", action="store_true",
+                   help="declare the video made for kids (COPPA); default: not made for kids")
     g = u.add_mutually_exclusive_group()
     g.add_argument("--next-slot", action="store_true", help="default: next free slot")
     g.add_argument("--publish-at", help="ISO time; naive times are read in YT_TZ")
