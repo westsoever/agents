@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-30 22:12",
+ "generated": "2026-12-06 20:39",
  "source": "~/.agents/skills",
- "count": 80,
+ "count": 81,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
  "skills": [
   {
@@ -483,6 +483,12 @@
    "description": "Apply plain, direct prose (Google Developer Documentation Style Guide) to any agent-authored text, such as briefs, project status, outreach drafts, reports, plans, docs and PR descriptions. Use whenever writing or editing prose meant for a human reader, not code. Do not use for commit messages or code comments (those follow their own conventions).",
    "manual": false,
    "path": "~/.agents/skills/writing-style"
+  },
+  {
+   "name": "youtube-shorts",
+   "description": "Upload a finished vertical video to the owner's YouTube channel as a Short through the official YouTube Data API (no Metricool or other paid tool) and schedule it at the next free US-time slot, then log it in the Video Pipeline Airtable base. Checks the file first (portrait, 40-90 s), sets English metadata, uploads as private with publishAt so YouTube releases it on time. Use when the owner says \"upload this short\", \"post this to YouTube\", \"schedule today's shorts\", \"queue these videos\", or types /youtube-shorts.",
+   "manual": false,
+   "path": "~/.agents/skills/youtube-shorts"
   }
  ]
 }
