@@ -1,119 +1,111 @@
 import {
-  IconBuildingFactory2,
-  IconCircleCheck,
+  IconBriefcase,
+  IconCheck,
   IconCompass,
-  IconCopy,
-  IconDatabase,
   IconDots,
-  IconFolder,
+  IconGitPullRequest,
   IconLayoutGrid,
   IconLayoutSidebarLeftCollapse,
-  IconListCheck,
   IconLogout,
   IconMessageReport,
   IconPlug,
   IconPlus,
   IconSoup,
-  IconSparkles,
-  IconTarget,
-  IconTool,
   IconUsers,
-  IconVault,
   IconX,
 } from '@tabler/icons-react'
 import type { ReactNode } from 'react'
-import { Bar, Chart, Popover, Stage, Text, Window, type Act, type Point } from '../../kit'
+import { Bar, Chart, Stage, Text, Window, type Act } from '../../kit'
 import './tamari-hero.css'
 
-// Tamari's shell, for the README. Beats: in the Vault space, + opens
-// "Open a view"; Skills opens as a new tab; the tab is dragged onto Factory in
-// the sidebar and moves there ("Moved to Factory"), which also returns Vault to
-// where the loop began, so the reset has a cause.
+// Tamari's shell, for the README. Two people: Mia, a member, in her coding
+// agent's terminal, and Ana, an admin, in the app (a Compose install).
+// Beats: Mia asks her agent for a view; the agent changes her draft copy of
+// Sales over MCP and sends it as a proposal; Ana's sidebar counts it; she
+// opens Proposals, reads the changes as text, approves, and the change is
+// live. Ana goes back to Sales, which is where the loop began.
 //
-// Real strings: the spaces, the tabs, the view menu, the Skills rows and the
-// toast. Tiles and filler rows are bars. Icons are Tabler, as in the app.
+// Real strings: the tool names and their answers (app/server/mcp-space-tools.ts,
+// shortened where "…" shows), the Proposals page and its toast
+// (app/client/pages/ProposalsPage.tsx). The diff's file and the widget tiles
+// are examples. Icons are Tabler, as in the app.
 
-type Pane = 'widgets' | 'skills'
 type S = {
-  menu: boolean
-  skills: 'closed' | 'opening' | 'open'
-  active: Pane
-  ghost: { at: Point; show: boolean }
-  over: boolean
-  dragging: boolean
+  term: boolean
+  ask: string
+  lines: number
+  badge: boolean
+  page: 'sales' | 'proposals'
+  changes: boolean
+  status: 'open' | 'building' | 'approved'
   toast: boolean
 }
 
-const initial: S = {
-  menu: false,
-  skills: 'closed',
-  active: 'widgets',
-  ghost: { at: { x: 0, y: 0 }, show: false },
-  over: false,
-  dragging: false,
-  toast: false,
-}
-const poster: S = { ...initial, skills: 'open', active: 'skills' }
+const initial: S = { term: false, ask: '', lines: 0, badge: false, page: 'sales', changes: false, status: 'open', toast: false }
+const poster: S = { ...initial, badge: true, page: 'proposals', changes: true }
 
 const I = { size: 16, stroke: 1.75 }
+const ASK = 'Add a renewals view to the Sales space'
 
 async function script(a: Act<S>) {
-  await a.wait(900)
-
-  // 1. + opens the view menu
-  a.mark('plus')
-  await a.move({ at: 'plus', x: 0.55, y: 0.6 })
-  await a.click()
-  await a.set({ menu: true })
   await a.wait(700)
 
-  // 2. Skills opens as a tab
-  a.mark('pick')
-  await a.move({ at: 'item-skills', x: 0.82, y: 0.55 })
-  await a.wait(250)
-  await a.click()
-  await a.set({ menu: false, skills: 'opening' })
-  await a.wait(300)
-  await a.set({ skills: 'open', active: 'skills' })
-  a.mark('open')
-  await a.move({ at: 'rest', x: 0.5, y: 0.5 })
-  await a.wait(2000)
+  // 1. Mia asks her agent
+  a.mark('ask')
+  await a.set({ term: true })
+  await a.wait(600)
+  await a.type('ask', ASK, { interval: 38 })
+  await a.wait(500)
 
-  // 3. Drag the tab onto Factory in the sidebar
-  a.mark('drag')
-  const tab = a.rect('tab-skills')
-  const grip = { x: tab.x + tab.width * 0.86, y: tab.y + tab.height * 0.55 }
-  const off = { x: grip.x - tab.x, y: grip.y - tab.y }
-  await a.move(grip)
-  await a.wait(200)
-  const factory = a.rect('space-factory')
-  const drop = { x: factory.x + factory.width * 0.97, y: factory.y + factory.height * 0.5 }
-  await a.drag(
-    drop,
-    (at) => {
-      const over = at.x > factory.x && at.x < factory.x + factory.width && at.y > factory.y - 4 && at.y < factory.y + factory.height + 4
-      a.put({ dragging: true, over, ghost: { at: { x: at.x - off.x, y: at.y - off.y }, show: true } })
-    },
-    { duration: 1300 },
-  )
+  // 2. The agent changes her draft copy, then sends it
+  a.mark('agent')
+  for (const lines of [1, 2, 3, 4]) {
+    await a.set({ lines })
+    await a.wait(lines % 2 ? 900 : 1100)
+  }
+  await a.wait(900)
 
-  // 4. Dropped: the tab leaves Vault, the toast confirms
-  a.mark('drop')
-  await a.set((s) => ({ dragging: false, over: false, ghost: { ...s.ghost, show: false }, active: 'widgets' }))
-  await a.wait(120)
-  await a.set({ skills: 'closed', toast: true })
+  // 3. Ana's sidebar counts the proposal
+  a.mark('badge')
+  await a.set({ term: false, badge: true })
+  await a.wait(900)
+  await a.click({ at: 'nav-proposals', x: 0.4, y: 0.5 })
+  await a.set({ page: 'proposals' })
+  await a.wait(1300)
+
+  // 4. She reads the changes as text
+  a.mark('read')
+  await a.click({ at: 'show', x: 0.5, y: 0.55 })
+  await a.set({ changes: true })
+  await a.wait(2200)
+
+  // 5. Approve: one build, then it is live
+  a.mark('approve')
+  await a.click({ at: 'approve', x: 0.5, y: 0.55 })
+  await a.set({ status: 'building' })
+  await a.wait(1100)
+  await a.set({ status: 'approved', changes: false, badge: false, toast: true })
   await a.move({ at: 'rest', x: 0.5, y: 0.5 })
-  await a.wait(1800)
+  await a.wait(2400)
+
+  // 6. Back to Sales, where the loop began
   await a.set({ toast: false })
-  await a.snap({ ghost: initial.ghost })
+  await a.click({ at: 'nav-sales', x: 0.4, y: 0.5 })
+  await a.set({ page: 'sales' })
+  await a.wait(400)
+  await a.snap({ status: 'open', ask: '', lines: 0 })
+  await a.move({ at: 'rest', x: 0.5, y: 0.5 })
   await a.wait(500)
 }
 
-function NavRow({ icon, label, active, target, over }: { icon: ReactNode; label: string; active?: boolean; target?: string; over?: boolean }) {
+function NavRow({ icon, label, active, target, badge }: { icon: ReactNode; label: string; active?: boolean; target?: string; badge?: boolean }) {
   return (
-    <div className="mh-nav" data-active={active || undefined} data-over={over || undefined} data-target={target}>
+    <div className="mh-nav" data-active={active || undefined} data-target={target}>
       {icon}
       <Text className="mh-nav__label">{label}</Text>
+      <span className="mh-nav__badge" data-show={badge || undefined}>
+        1
+      </span>
     </div>
   )
 }
@@ -127,13 +119,12 @@ function Sidebar({ s }: { s: S }) {
       </div>
       <nav className="mh-spaces">
         <NavRow icon={<IconSoup {...I} />} label="Tamari" />
-        <NavRow icon={<IconVault {...I} />} label="Vault" active />
-        <NavRow icon={<IconBuildingFactory2 {...I} />} label="Factory" target="space-factory" over={s.over} />
+        <NavRow icon={<IconBriefcase {...I} />} label="Sales" active={s.page === 'sales'} target="nav-sales" />
       </nav>
       <div className="mh-foot">
         <NavRow icon={<IconPlug {...I} />} label="Connectors" />
-        <NavRow icon={<IconDatabase {...I} />} label="Data map" />
         <NavRow icon={<IconUsers {...I} />} label="People & access" />
+        <NavRow icon={<IconGitPullRequest {...I} />} label="Proposals" active={s.page === 'proposals'} target="nav-proposals" badge={s.badge} />
         <div className="mh-rule" />
         <NavRow icon={<IconCompass {...I} />} label="Take the tour" />
         <NavRow icon={<IconMessageReport {...I} />} label="Feedback" />
@@ -147,9 +138,9 @@ function Sidebar({ s }: { s: S }) {
   )
 }
 
-function Tab({ icon, label, active, dragging, target }: { icon: ReactNode; label: string; active: boolean; dragging?: boolean; target?: string }) {
+function Tab({ icon, label, active }: { icon: ReactNode; label: string; active: boolean }) {
   return (
-    <div className="mh-tab" data-active={active || undefined} data-dragging={dragging || undefined} data-target={target} data-cursor={target ? 'open' : undefined}>
+    <div className="mh-tab" data-active={active || undefined}>
       <span aria-hidden className="mh-tab__edge" />
       <span className="mh-tab__body">
         {icon}
@@ -166,146 +157,163 @@ function Widgets() {
   return (
     <div className="mh-grid">
       <div className="mh-tile">
-        <Text className="mh-tile__title">Notes</Text>
-        <div className="mh-big">1,284</div>
-        <div className="mh-delta">+38 this week</div>
+        <Text className="mh-tile__title">Open deals</Text>
+        <div className="mh-big">38</div>
+        <div className="mh-delta">+4 this week</div>
       </div>
       <div className="mh-tile mh-tile--wide">
-        <Text className="mh-tile__title">Activity</Text>
+        <Text className="mh-tile__title">Pipeline</Text>
         <Chart kind="bars" data={[4, 6, 5, 9, 7, 11, 8, 12, 10, 14, 9, 13]} width={380} height={86} className="mh-chart" />
       </div>
       <div className="mh-tile mh-tile--wide">
-        <Text className="mh-tile__title">Recent notes</Text>
+        <Text className="mh-tile__title">Recent deals</Text>
         {[150, 118, 172].map((w, i) => (
           <div className="mh-line" key={i}>
-            <IconFolder size={14} stroke={1.75} className="mh-icon-faint" />
+            <IconBriefcase size={14} stroke={1.75} className="mh-icon-faint" />
             <Bar w={w} h={6} tone={3} />
             <span className="mh-line__spacer" />
             <Bar w={34} h={5} tone={2} />
           </div>
         ))}
       </div>
-      <div className="mh-tile">
-        <Text className="mh-tile__title">Inbox</Text>
-        <div className="mh-big mh-big--small">7</div>
-        <Bar w={84} h={5} tone={2} />
-      </div>
     </div>
   )
 }
 
-const SKILLS: [string, string][] = [
-  ['/research', 'Researches a question properly.'],
-  ['/unbox', 'Files everything in the Inbox where it belongs.'],
-  ['/handoff', 'Writes the session handoff for the next session.'],
-]
+const DIFF = `diff --git a/sales/.tamari/views/renewals.tsx b/sales/.tamari/views/renewals.tsx
+new file mode 100644
+--- /dev/null
++++ b/sales/.tamari/views/renewals.tsx
+@@ -0,0 +1,31 @@
++import { Empty, Page } from '../ui/kit'
++import { useRenewals } from '../lib/renewals'
++
++export const config = { title: 'Renewals', icon: 'refresh' }`
 
-function Skills() {
+function Proposals({ s }: { s: S }) {
+  const open = s.status !== 'approved'
   return (
-    <div className="mh-skills">
-      <div className="mh-head">
-        <span className="mh-head__title">Skills</span>
-        <span className="mh-head__count">24 skills</span>
+    <div className="mh-props">
+      <div className="mh-props__head">
+        <span className="mh-props__title">Proposals</span>
+        <span className="mh-props__sub">
+          Changes members made to spaces, and spaces they want to share, from their coding agent. Approve one to put it live; nothing changes until you do.
+        </span>
       </div>
-      <div className="mh-search">Search skills</div>
-      <div className="mh-list">
-        {SKILLS.map(([cmd, text]) => (
-          <div className="mh-skill" key={cmd}>
-            <div className="mh-skill__text">
-              <code className="mh-code">{cmd}</code>
-              <span>{text}</span>
-            </div>
-            <IconCopy {...I} className="mh-icon" />
+      <div className="mh-props__label">Waiting</div>
+      <div className="mh-props__none" data-show={!open || undefined}>
+        Nothing waits for you. When a member changes a space with their coding agent and sends it, it shows up here.
+      </div>
+      <div className="mh-props__label" data-show={!open || undefined} data-fade>
+        Decided
+      </div>
+      <div className="mh-row" data-decided={!open || undefined}>
+        <div className="mh-row__top">
+          <div className="mh-row__text">
+            <span className="mh-row__summary">Add a renewals view</span>
+            <span className="mh-row__meta">Change to Sales · mia@northwind.co · Just now</span>
           </div>
-        ))}
-        <div className="mh-skill">
-          <div className="mh-skill__text">
-            <Bar w={64} h={14} r={4} tone={1} style={{ marginBottom: 6 }} />
-            <Bar w={230} h={6} tone={3} />
+          <span className="mh-badge" data-tone={open ? 'secondary' : 'outline'}>
+            {open ? 'Waiting' : 'Approved'}
+          </span>
+        </div>
+        <div className="mh-row__more" data-show={open || undefined}>
+          <div className="mh-row__actions">
+            <span className="mh-btn mh-btn--outline" data-target="show">
+              {s.changes ? 'Hide the changes' : 'Show the changes'}
+            </span>
+            <span className="mh-btn mh-btn--primary" data-target="approve" data-busy={s.status === 'building' || undefined}>
+              {s.status === 'building' ? 'Building…' : 'Approve'}
+            </span>
+            <span className="mh-btn">Reject</span>
           </div>
-          <IconCopy {...I} className="mh-icon" />
+          <pre className="mh-diff" data-show={s.changes || undefined}>
+            {DIFF}
+          </pre>
         </div>
       </div>
     </div>
   )
 }
 
-function Menu() {
-  const item = (icon: ReactNode, label: string, extra?: ReactNode, target?: string) => (
-    <div className="mh-item" data-target={target} key={label}>
-      {icon}
-      <span className="mh-item__label">{label}</span>
-      {extra}
-    </div>
-  )
+// The agent's four lines: two tool calls and what Tamari answered.
+const CALLS: [string, string][] = [
+  ['change_space_files', 'The change is in your own draft copy of sales … only you see it.'],
+  ['submit_proposal', 'status: sent. An admin approves or rejects it on the Proposals page of the app.'],
+]
+
+function Terminal({ s }: { s: S }) {
   return (
-    <>
-      <div className="mh-menu__label">Vault (this space)</div>
-      {item(<IconFolder {...I} />, 'Vault overview', <span className="mh-item__open">Open</span>)}
-      {item(<IconSparkles {...I} />, 'Skills', undefined, 'item-skills')}
-      <div className="mh-menu__label">Factory</div>
-      {item(<IconTarget {...I} />, 'Backlog')}
-      {item(<IconTool {...I} />, 'Jobs')}
-      <div className="mh-menu__label">Tamari</div>
-      {item(<IconListCheck {...I} />, 'How Tamari works')}
-    </>
+    <div className="mh-term" data-show={s.term || undefined}>
+      <div className="mh-term__bar">
+        <span className="mh-term__dot" />
+        <span className="mh-term__dot" />
+        <span className="mh-term__dot" />
+        <span className="mh-term__title">Mia, a member, in her coding agent</span>
+      </div>
+      <div className="mh-term__body">
+        <div className="mh-term__ask">
+          <span className="mh-term__prompt">&gt;</span>
+          <span>{s.ask}</span>
+          <span className="mh-term__caret" data-show={s.lines === 0 || undefined} />
+        </div>
+        {CALLS.map(([tool, answer], i) => (
+          <div className="mh-term__call" key={tool}>
+            <div className="mh-term__line" data-show={s.lines > i * 2 || undefined}>
+              <span className="mh-term__bullet">●</span>
+              <span>
+                tamari · <b>{tool}</b> <span className="mh-term__dim">(MCP)</span>
+              </span>
+            </div>
+            <div className="mh-term__line mh-term__line--answer" data-show={s.lines > i * 2 + 1 || undefined}>
+              <span className="mh-term__dim">⎿</span>
+              <span>{answer}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
   )
 }
 
 export default function TamariHero() {
   return (
     <Stage width={960} height={540} initial={initial} poster={poster} script={script} cursor={{ at: { at: 'rest', x: 0.5, y: 0.5 } }} className="mh-stage">
-      {(s, rect) => {
-        const plus = rect('plus')
-        return (
-          <>
-            <Window url="localhost:13380/vault" urlShape="pill" className="mh-window" body={{ className: 'mh-body' }}>
-              <div className="mh-app">
-                <Sidebar s={s} />
-                <div className="mh-main">
-                  <header className="mh-header">
-                    <div className="mh-tabs">
-                      <Tab icon={<IconLayoutGrid {...I} />} label="Widgets" active={s.active === 'widgets'} />
-                      <Tab icon={<IconFolder {...I} />} label="Vault overview" active={false} />
-                      <div className="mh-tabwrap" data-open={s.skills !== 'closed' || undefined} data-settled={s.skills === 'open' || undefined}>
-                        <div className="mh-tabwrap__inner">
-                          <Tab icon={<IconSparkles {...I} />} label="Skills" active={s.active === 'skills'} dragging={s.dragging} target="tab-skills" />
-                        </div>
-                      </div>
-                      <div className="mh-plus" data-target="plus" data-open={s.menu || undefined}>
-                        <IconPlus {...I} />
-                      </div>
+      {(s) => (
+        <>
+          <Window url={`localhost:13390/${s.page}`} urlShape="pill" className="mh-window" body={{ className: 'mh-body' }}>
+            <div className="mh-app">
+              <Sidebar s={s} />
+              <div className="mh-main">
+                <header className="mh-header">
+                  <div className="mh-tabs" data-show={s.page === 'sales' || undefined}>
+                    <Tab icon={<IconLayoutGrid {...I} />} label="Widgets" active />
+                    <Tab icon={<IconBriefcase {...I} />} label="Deals" active={false} />
+                    <div className="mh-plus">
+                      <IconPlus {...I} />
                     </div>
-                  </header>
-                  <main className="mh-sheet">
-                    <div className="mh-pane" data-show={s.active === 'widgets' || undefined}>
-                      <Widgets />
-                    </div>
-                    <div className="mh-pane" data-show={s.active === 'skills' || undefined}>
-                      <Skills />
-                    </div>
-                    <span className="mh-rest" data-target="rest" />
-                    <div className="mh-toast" data-show={s.toast || undefined}>
-                      <IconCircleCheck {...I} className="mh-toast__ok" />
-                      <span>Moved to Factory</span>
-                      <IconX size={14} stroke={1.75} className="mh-icon" />
-                    </div>
-                  </main>
-                </div>
+                  </div>
+                </header>
+                <main className="mh-sheet">
+                  <div className="mh-pane" data-show={s.page === 'sales' || undefined}>
+                    <Widgets />
+                  </div>
+                  <div className="mh-pane" data-show={s.page === 'proposals' || undefined}>
+                    <Proposals s={s} />
+                  </div>
+                  <span className="mh-rest" data-target="rest" />
+                  <div className="mh-toast" data-show={s.toast || undefined}>
+                    <IconCheck {...I} className="mh-toast__ok" />
+                    <span>Change to Sales is live.</span>
+                    <IconX size={14} stroke={1.75} className="mh-icon" />
+                  </div>
+                </main>
               </div>
-            </Window>
-
-            <Popover show={s.menu} className="mh-menu" style={{ left: plus.x - 4, top: plus.y + plus.height + 6 }}>
-              <Menu />
-            </Popover>
-
-            <div className="mh-ghost" data-show={s.ghost.show || undefined} style={{ left: s.ghost.at.x, top: s.ghost.at.y }}>
-              <IconSparkles {...I} />
-              <span>Skills</span>
             </div>
-          </>
-        )
-      }}
+          </Window>
+          <Terminal s={s} />
+        </>
+      )}
     </Stage>
   )
 }
