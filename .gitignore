@@ -6,3 +6,4 @@ skills/stageshow/shots/
 skills/*/scripts/bin/
 __pycache__/
 *.pyc
+.pytest_cache/
