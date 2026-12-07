@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-06 20:39",
+ "generated": "2026-12-07 20:08",
  "source": "~/.agents/skills",
- "count": 81,
+ "count": 85,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
  "skills": [
   {
@@ -429,6 +429,30 @@
    "description": "Author a HyperFrames slideshow — a presentation, pitch deck, or interactive deck with discrete slides, fragment reveals, branching, hotspot navigation, and built-in presenter mode with speaker notes; also converts an existing page into a deck. Output is a navigable deck, not a rendered MP4. If the user didn't explicitly ask for a slideshow, confirm before authoring. Unclear → /hyperframes.",
    "manual": false,
    "path": "~/.agents/skills/slideshow"
+  },
+  {
+   "name": "spec-clarify",
+   "description": "Finds the gaps in a feature spec (specs/NNN-slug/spec.md) and asks the owner at most 5 targeted questions, one at a time, each with a recommended answer, then writes every answer into the spec. Step 2 of the spec flow (spec-specify, spec-clarify, spec-tasks, spec-converge). Use when the owner types /spec-clarify, says \"clarify the spec\", \"what's unclear in this spec\", or before building from a spec that still has [NEEDS CLARIFICATION] markers.",
+   "manual": false,
+   "path": "~/.agents/skills/spec-clarify"
+  },
+  {
+   "name": "spec-converge",
+   "description": "Checks the code against a feature's spec.md and tasks.md (specs/NNN-slug/) after it was built, lists every gap (missing, partial, contradicts, unrequested) by severity, and appends the remaining work as new tasks to tasks.md, or reports \"Converged\". Read-only for code and spec. Step 5 of the spec flow (spec-specify, spec-clarify, spec-tasks, spec-converge). Use when the owner types /spec-converge, asks \"is the spec done?\", \"did the builder do everything?\", \"check the build against the spec\", or after a builder agent says it is finished.",
+   "manual": false,
+   "path": "~/.agents/skills/spec-converge"
+  },
+  {
+   "name": "spec-specify",
+   "description": "Writes a feature spec (specs/NNN-slug/spec.md) from a plain description, spec-kit style - user stories with priorities and Given/When/Then acceptance, numbered requirements (FR-001), measurable success criteria, and the code it touches. Step 1 of the spec flow (spec-specify, spec-clarify, spec-tasks, spec-converge). Use when the owner types /spec-specify, says \"write a spec for X\", \"spec this out\", \"turn this brief into specs\", or hands a brief that another agent will build from.",
+   "manual": false,
+   "path": "~/.agents/skills/spec-specify"
+  },
+  {
+   "name": "spec-tasks",
+   "description": "Turns a feature spec (specs/NNN-slug/spec.md) into a dependency-ordered tasks.md - numbered tasks (T001) with exact file paths, grouped by user story, parallel-safe ones marked [P], so one or several agents can build it. Step 3 of the spec flow (spec-specify, spec-clarify, spec-tasks, spec-converge). Use when the owner types /spec-tasks, says \"break this spec into tasks\", \"make the task list\", or before handing a spec to a builder agent.",
+   "manual": false,
+   "path": "~/.agents/skills/spec-tasks"
   },
   {
    "name": "stageshow",
