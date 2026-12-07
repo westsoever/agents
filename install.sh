@@ -63,4 +63,21 @@ else
   echo "warn: claude CLI not found, skipped plugins" >&2
 fi
 
+# MCP servers kept in this repo (user scope, so every project sees them).
+# linkedin: needs a one-time interactive login, see mcp/linkedin-mcp/README.md.
+if command -v claude >/dev/null 2>&1; then
+  if claude mcp get linkedin >/dev/null 2>&1; then
+    echo "ok: mcp linkedin"
+  elif claude mcp add --scope user linkedin \
+    -e UV_HTTP_TIMEOUT=300 -e TOOL_TIMEOUT=180 -e LOG_LEVEL=WARNING -e FASTMCP_LOG_LEVEL=ERROR \
+    -e FASTMCP_SHOW_SERVER_BANNER=false -e FASTMCP_DEPRECATION_WARNINGS=false \
+    -e PYTHONWARNINGS=ignore::DeprecationWarning \
+    -- uvx --with mcp-server-linkedin==4.24.0 python "$repo/mcp/linkedin-mcp/server.py"; then
+    echo "registered mcp: linkedin (restart Claude Code to load it)"
+  else
+    echo "warn: could not register mcp linkedin" >&2
+    status=1
+  fi
+fi
+
 exit $status

@@ -3,8 +3,8 @@
 LinkedIn MCP: stickerdaniel/linkedin-mcp-server tools plus search_posts_and_articles.
 
 Launch (see register command in README.md):
-  uvx --with mcp-server-linkedin==4.25.0 python server.py
-First-time login: uvx mcp-server-linkedin@4.25.0 --login
+  uvx --with mcp-server-linkedin==4.24.0 python server.py
+First-time login: uvx mcp-server-linkedin@4.24.0 --login
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ try:
 except ImportError as exc:
     raise SystemExit(
         "linkedin_mcp_server not found. Launch via:\n"
-        "  uvx --with mcp-server-linkedin==4.25.0 python server.py"
+        "  uvx --with mcp-server-linkedin==4.24.0 python server.py"
     ) from exc
 
 from post_search_tools import register_post_search_tools
