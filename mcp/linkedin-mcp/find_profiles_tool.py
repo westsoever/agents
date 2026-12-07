@@ -49,7 +49,7 @@ def register_find_profiles_tool(mcp: FastMCP) -> None:
         people: Annotated[list[Person], Field(min_length=1, max_length=100)],
         ctx: Context,
         location: str | None = "Denmark",
-        concurrency: Annotated[int, Field(ge=1, le=3)] = 2,
+        concurrency: Annotated[int, Field(ge=1, le=3)] = 1,
         min_interval: Annotated[float, Field(ge=1.0, le=30.0)] = 2.0,
     ) -> dict[str, Any]:
         """
@@ -67,7 +67,8 @@ def register_find_profiles_tool(mcp: FastMCP) -> None:
         Args:
             people: [{name, org_hint}] - org_hint is free text such as "CTO, Acme Robotics"
             location: LinkedIn location filter text (None to search worldwide)
-            concurrency: Parallel hidden tabs (1-3)
+            concurrency: Parallel hidden tabs (1-3). Default 1: the first 3-tab test run
+                ended in a forced logout (cause unproven), so raise it only knowingly.
             min_interval: Minimum seconds between search starts across all tabs (>= 1)
         """
         try:
