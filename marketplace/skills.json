@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-08 23:19",
+ "generated": "2026-12-09 14:17",
  "source": "~/.agents/skills",
- "count": 85,
+ "count": 86,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
  "skills": [
   {
@@ -189,6 +189,12 @@
    "description": "Open an HTML file, Markdown file, or localhost page in the browser so the user can edit text directly and leave comments on specific parts, then send all edits and comments back to you. Use after writing or updating something the user will read — specs, plans, reports, newsletter drafts, landing pages, slide decks, and locally running web pages.",
    "manual": false,
    "path": "~/.agents/skills/human-review"
+  },
+  {
+   "name": "humanizer",
+   "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims, sales language, stock AI words, bold labels, or filler.",
+   "manual": false,
+   "path": "~/.agents/skills/humanizer"
   },
   {
    "name": "hyperframes",
