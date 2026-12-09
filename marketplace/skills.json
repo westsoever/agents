@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08 23:19",
+ "generated": "2026-12-09 11:59",
  "source": "~/.agents/skills",
  "count": 85,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
@@ -396,7 +396,7 @@
   },
   {
    "name": "research",
-   "description": "Researches a question properly. Before searching, it sharpens the question (type, scope, population or context, what counts as an answer, feasibility), using Megan Peters' method for developing good research questions (Nature Human Behaviour, 2025). Then it reads widely and closely with primary sources, and writes an answer-first result with linked evidence and open questions. In the COS vault it files the result as a research note in 04-Resources/Library/Research/. Use when the user says \"research this\", \"look into\", \"find out whether\", \"what does the evidence say about\", \"dig into\", \"is it true that\", or types /research.",
+   "description": "Researches a question properly. Before searching, it sharpens the question (type, scope, population or context, what counts as an answer, feasibility), using Megan Peters' method for developing good research questions (Nature Human Behaviour, 2025). Then it reads widely and closely with primary sources, and writes an answer-first result with linked evidence and open questions, which it rereads as a critical referee before filing. In the COS vault it files the result as a research note in 04-Resources/Library/Research/. Use when the user says \"research this\", \"look into\", \"find out whether\", \"what does the evidence say about\", \"dig into\", \"is it true that\", or types /research.",
    "manual": false,
    "path": "~/.agents/skills/research"
   },
