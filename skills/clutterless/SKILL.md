@@ -77,7 +77,7 @@ Lennert's approval in this session covers his own `Owner` Lennert tasks too. Tha
 
 Approval can come long after step 2, and routines or other agents edit tasks in between. Right before writing, `get_task` each approved task again. Skip it, and list it in the report, if it is completed, now `Status` Doing, or its `Prio` changed since step 2.
 
-- **Drop** (AGENTS.md: dropped = completed with a comment): first `add_comment(task, "Dropped: <reason>, approved by Lennert <date> — ag-clutterless")`, then `update_tasks` with `completed: true` and `Status` cleared in the same call (`custom_fields: {"<Status gid>": null}`).
+- **Drop** (AGENTS.md: dropped = completed with a comment): first `add_comment(task, "Dropped: <reason>, approved by Lennert <date> — ag-clutterless")`, then `update_tasks` with `completed: true` and `Status` cleared in the same call (`custom_fields: {"<Status gid>": ""}`; the MCP refuses `null`).
 - **Duplicate**: comment on the keeper `Duplicate HOT-<n> dropped in favour of this task — ag-clutterless`, then drop the duplicate as above with `Dropped: duplicate of HOT-<n>`.
 - **Reprioritise**: set only the `Prio` field with `update_tasks` `custom_fields` (`{"<Prio gid>":"<option gid>"}`); leave the notes alone. Read the gids from `get_project(1221273401473058, opt_fields: "custom_field_settings.custom_field.name,custom_field_settings.custom_field.gid,custom_field_settings.custom_field.enum_options.name,custom_field_settings.custom_field.enum_options.gid")`; never hard-code them. Comment `Prio <old> → <new>: <reason> — ag-clutterless`.
 - **Keep**: no change, no comment.

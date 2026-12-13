@@ -216,7 +216,7 @@ Goal counts first: `bun 09-agents/goal-log/goal-log.ts apply <the capture paths 
 4. Commit only the paths you touched: `git add <paths> && git commit -m "unbox: file N inbox items"`. Don't push.
 5. Skip this step when no handled note has an `asana_task_gid` or `todoist_task_id`. Only after the commit, settle each capture's Asana task (load `add_comment` and `update_tasks` through ToolSearch):
    - verdict `task`: updated in 4b; it stays open.
-   - filed elsewhere (Library note, requested note, goal count) or archived by triage: comment `Dropped: <reason, e.g. filed as [[note]]> — ag-unbox`; merged: comment `Merged into HOT-<n> — ag-unbox`. Then pass `{"task": "<asana_task_gid>", "completed": true, "custom_fields": {"<Status gid>": null}}` to `update_tasks` (completing clears `Status`; gid from `get_project`, never guessed) (at most 50 per call).
+   - filed elsewhere (Library note, requested note, goal count) or archived by triage: comment `Dropped: <reason, e.g. filed as [[note]]> — ag-unbox`; merged: comment `Merged into HOT-<n> — ag-unbox`. Then pass `{"task": "<asana_task_gid>", "completed": true, "custom_fields": {"<Status gid>": ""}}` to `update_tasks` (completing clears `Status`; `""`, since the MCP refuses `null`; gid from `get_project`, never guessed) (at most 50 per call).
    - the item stays in the Inbox: leave the task alone.
 
    Legacy notes with a `todoist_task_id` go to `mcp__claude_ai_Todoist__complete-tasks` instead. If Asana can't be reached, print the gids instead.

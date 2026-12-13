@@ -18,6 +18,6 @@ The owner hands you a job and wants it done by subagents, not step by step in th
 
 ## Owner conventions
 
-- Tasks in Asana (`~/cos`, Hotlist): the calling skill's rules decide who writes to Asana; `/open` keeps all Asana writes in the main session.
+- Tasks in Asana (`~/cos`, Hotlist): the calling skill's rules decide who writes to Asana; `/open` keeps all Asana writes in the main session; without a calling skill, the main session writes per `AGENTS.md`.
 - **Don't send personal data** (the owner's email address, tokens) to external APIs from a subagent unless the brief says to.
 - Commit and push stay the owner's call: `/subtask` runs the work, `/commit` and `/merge` land it.
