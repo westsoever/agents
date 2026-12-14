@@ -80,4 +80,14 @@ if command -v claude >/dev/null 2>&1; then
   fi
 fi
 
+# Owner rules: make ~/.claude/CLAUDE.md import this repo's CLAUDE.md, so a git pull updates them.
+import_line="@~/.agents/CLAUDE.md"
+global_md="$HOME/.claude/CLAUDE.md"
+if grep -qxF "$import_line" "$global_md" 2>/dev/null; then
+  echo "ok: $global_md imports $import_line"
+else
+  printf '\n# Owner rules\n%s\n' "$import_line" >> "$global_md"
+  echo "added: $import_line to $global_md"
+fi
+
 exit $status
