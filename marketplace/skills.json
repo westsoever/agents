@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13 18:23",
+ "generated": "2026-12-14 20:37",
  "source": "~/.agents/skills",
  "count": 86,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",

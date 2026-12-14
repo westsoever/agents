@@ -36,8 +36,8 @@ Write this to `STATE.md` in `~/.agent/sessions/<your id>/` before you send anyth
 ## 3. Brief the target
 Send one `SendMessage` with `notify_when_idle: true`. Its first line must make sense on its own:
 - "@<your name> is now advising this session for the owner. Send every question and decision to @<your name>, not to the owner, then wait for the answer."
-- The goal and the done-checks.
-- Your review of its current plan: what to keep, what to change and why, and the first concrete next step.
+- The owner's intent as you extracted it (owner rule "Work from the intent of a message" in `~/.agents/CLAUDE.md`): the goal, what it serves, the done-checks, the limits word for word, and when to come back to you.
+- Your review of its current plan against that goal: what to keep, what to change and why. Name a next step only where order matters (a gate, a migration); otherwise leave the how to the session.
 - Ground rules:
   - Keep going without asking the owner.
   - Before calling something done, run the done-checks and paste the output.
