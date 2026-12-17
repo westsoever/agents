@@ -11,6 +11,9 @@ When the owner says "new terminal" (or "open a terminal", "start a subsession"),
 - Folder: the one the owner names (cos means `~/cos`), else this session's working directory. Model, effort, name and first prompt only when given; a slash command the owner names goes in as the first prompt.
 - Confirm the process runs (`pgrep -fl claude`), then say the window is open. Questions from that session are answered in its window; don't watch it unless asked.
 
+## Answer the question asked
+A yes/no or "can you…" question gets the answer plus where, in one line ("Yes, I can see it: open in your Strawberry browser."). Don't describe the contents or offer next steps unless asked. Especially on voice calls: keep replies short.
+
 ## Merging and pushing to main: never lose work
 Other sessions and machines often have work in flight on the same repo.
 - `git fetch` first. Integrate with merge or rebase; never `--force` push and never reset away commits you didn't make.
