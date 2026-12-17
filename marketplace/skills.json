@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-17 10:06",
+ "generated": "2026-12-17 17:38",
  "source": "~/.agents/skills",
- "count": 87,
+ "count": 88,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
  "skills": [
   {
@@ -525,6 +525,12 @@
    "description": "Upload a finished vertical video to the owner's YouTube channel as a Short through the official YouTube Data API (no Metricool or other paid tool) and schedule it at the next free US-time slot, then log it in the Video Pipeline Airtable base. Checks the file first (portrait, 40-90 s), sets English metadata, uploads as private with publishAt so YouTube releases it on time. Use when the owner says \"upload this short\", \"post this to YouTube\", \"schedule today's shorts\", \"queue these videos\", or types /youtube-shorts.",
    "manual": false,
    "path": "~/.agents/skills/youtube-shorts"
+  },
+  {
+   "name": "zlibrary",
+   "description": "Search and download books (EPUB/PDF/MOBI) from Z-Library by title, author or ISBN, and return a local file path. Use whenever the user asks to find, look up, borrow, fetch, or download a book or ebook — e.g. \"download 《xxx》\", \"find this book on z-library\", \"get me the PDF of <title>\", \"搜一下这本书\", \"帮我下载这本书\", \"找找有没有 epub\". Also use for listing a book's available formats or checking remaining Z-Library download quota.",
+   "manual": false,
+   "path": "~/.agents/skills/zlibrary"
   }
  ]
 }
