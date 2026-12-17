@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-17 17:38",
+ "generated": "2026-12-17 21:04",
  "source": "~/.agents/skills",
- "count": 88,
+ "count": 89,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
  "skills": [
   {
@@ -87,6 +87,12 @@
    "description": "Open markdown files in a formatted viewer panel with live reload. Use when you need to display plans, documentation, or notes alongside the terminal with rich rendering (headings, code blocks, tables, lists).",
    "manual": false,
    "path": "~/.agents/skills/cmux-markdown"
+  },
+  {
+   "name": "cold",
+   "description": "Writes a one-to-one cold email or DM to a specific person (an investor, a CEO, a mentor, a speaker, a potential partner or first customer) with the Tim Ferriss / Alex Banayan cold email template from \"The Third Door\", tightened with tested rules from people who send cold email at volume. Checks first for a warm intro, researches the person, writes the subject, the four short paragraphs and up to two follow-ups, and reviews the draft against a checklist before showing it. Use when the owner types /cold, or asks to \"write a cold email to X\", \"draft an outreach email\", \"how do I reach out to X\", \"DM this person\", \"pitch X by email\", or \"follow up on my cold email\". Not for bulk campaigns (list building, warm-up, deliverability): that is Sellbird.",
+   "manual": false,
+   "path": "~/.agents/skills/cold"
   },
   {
    "name": "commit",
