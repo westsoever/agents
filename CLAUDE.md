@@ -3,7 +3,7 @@
 Corrections the owner has repeated across sessions. A repo's own AGENTS.md/CLAUDE.md wins where it is stricter.
 
 ## Names for places
-- "COS", "the COS folder", "the COS vault" or "the vault" means `~/cos` (the owner's Obsidian vault). Work there when he names it; don't ask where it is.
+- "COS", "the COS folder", "the COS vault" or "the vault" means `~/cos` (the owner's Obsidian vault). Work there when the owner names it; don't ask where it is.
 
 ## Merging and pushing to main: never lose work
 Other sessions and machines often have work in flight on the same repo.
