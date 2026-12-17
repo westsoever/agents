@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-14 20:37",
+ "generated": "2026-12-17 10:06",
  "source": "~/.agents/skills",
- "count": 86,
+ "count": 87,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
  "skills": [
   {
@@ -129,6 +129,12 @@
    "description": "Use when the owner's Mac disk is full or getting crowded (\"disk space is crowded\", \"free up space\", \"purge storage\", \"/diskcleanup\"). Measures where the space goes, clears caches that rebuild themselves, strips build artifacts from retired or pushed repos, and comes back with a ranked list of what else can go and what must stay, without deleting data that is still relevant.",
    "manual": false,
    "path": "~/.agents/skills/diskcleanup"
+  },
+  {
+   "name": "docling",
+   "description": "Use Docling to understand the content of documents in any supported format — PDF (born-digital or scanned), DOCX, PPTX, XLSX, HTML, Markdown, AsciiDoc, CSV, images, audio, and XML — by converting them into a unified DoclingDocument (Markdown or structured JSON). Use this skill whenever you need to read, parse, convert, extract, or chunk a document you cannot read directly: \"what's in this PDF\", \"convert this to markdown\", \"extract the tables\", \"chunk this for RAG\", \"read this scanned document\", \"parse this DOCX/PPTX\". Covers the `docling` CLI, the Python SDK (DocumentConverter + PipelineOptions), the remote Service Client (self-hosted or managed docling-serve), and the docling-slim install extras for a minimal dependency footprint.",
+   "manual": false,
+   "path": "~/.agents/skills/docling"
   },
   {
    "name": "faceless-explainer",
