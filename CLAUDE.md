@@ -5,6 +5,12 @@ Corrections the owner has repeated across sessions. A repo's own AGENTS.md/CLAUD
 ## Names for places
 - "cos" (one word, said "kos", not spelled C-O-S), "the cos folder", "the cos vault" or "the vault" means `~/cos` (the owner's Obsidian vault). Voice transcripts may write it as COS, Cos, kos or "cause"; all mean `~/cos`. Work there when the owner names it; don't ask where it is.
 
+## "New terminal"
+When the owner says "new terminal" (or "open a terminal", "start a subsession"), open a new interactive Claude Code session in its own Ghostty window, brought to the front, instead of a subagent or headless run:
+`open -na Ghostty --args --working-directory="<folder>" -e zsh -lc 'claude [--model <m>] [--effort <e>] [-n <name>] "<first prompt>"'`
+- Folder: the one the owner names (cos means `~/cos`), else this session's working directory. Model, effort, name and first prompt only when given; a slash command the owner names goes in as the first prompt.
+- Confirm the process runs (`pgrep -fl claude`), then say the window is open. Questions from that session are answered in its window; don't watch it unless asked.
+
 ## Merging and pushing to main: never lose work
 Other sessions and machines often have work in flight on the same repo.
 - `git fetch` first. Integrate with merge or rebase; never `--force` push and never reset away commits you didn't make.
