@@ -13,15 +13,14 @@ skills/, gentabs/) says what it does. This script:
 Generated files carry no skill or memory text (this repo is public): only
 names, ids, the companion's one-line description and file names.
 
-Usage: sync.py          write changes, print what changed
-       sync.py --check  exit 1 if anything is out of date, change nothing
+Usage: sync.sh          write changes, print what changed
+       sync.sh --check  exit 1 if anything is out of date, change nothing
 """
 import glob
 import json
 import os
 import re
 import shutil
-import subprocess
 import sys
 
 SKILLS = os.path.expanduser("~/.agents/skills")
@@ -35,9 +34,9 @@ def slug(name):
 
 
 def companions():
-    out = subprocess.run(["strawberry", "companions", "--json"],
-                         capture_output=True, text=True, check=True).stdout
-    return json.loads(out)["companions"]
+    # The list comes on stdin from sync.sh: when Python calls `strawberry` itself,
+    # Strawberry cannot verify the program and asks "Allow Once" on every run.
+    return json.load(sys.stdin)["companions"]
 
 
 def folder(cid):
@@ -77,7 +76,7 @@ description: Send a task to the "{c['name']}" Strawberry companion. {c['desc']} 
 
 {c['desc']}
 
-Run `python3 ~/.agents/skills/strawberry/sync.py` first. If it changed this file, read it again before going on.
+Run `~/.agents/skills/strawberry/sync.sh` first. If it changed this file, read it again before going on.
 
 ## Default: hand the task to the companion
 
@@ -134,8 +133,8 @@ def main():
                     os.remove(link)
 
     router = open(ROUTER).read()
-    new_router = re.sub(r"(<!-- table:start -->\n).*?(\n<!-- table:end -->)",
-                        lambda m: m.group(1) + table(cs) + m.group(2), router, flags=re.S)
+    new_router = re.sub(r"(<!-- table:start -->\n).*?(<!-- table:end -->)",
+                        lambda m: m.group(1) + table(cs) + "\n" + m.group(2), router, flags=re.S)
     if new_router != router:
         changes.append(f"update table in {home(ROUTER)}")
         if not check:

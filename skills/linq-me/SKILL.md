@@ -8,7 +8,7 @@ description: Send a task to the "linq-me" Strawberry companion. LinkedIn writer 
 
 LinkedIn writer for Lennert's own posts on hard tech, physical AI and the energy grid. Grows his reach so Twinton gets inbound, his events get sign-ups, and new opportunities find him. Writes posts only, no outreach.
 
-Run `python3 ~/.agents/skills/strawberry/sync.py` first. If it changed this file, read it again before going on.
+Run `~/.agents/skills/strawberry/sync.sh` first. If it changed this file, read it again before going on.
 
 ## Default: hand the task to the companion
 

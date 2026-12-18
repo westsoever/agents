@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-18 16:00",
+ "generated": "2026-12-18 16:41",
  "source": "~/.agents/skills",
- "count": 100,
+ "count": 94,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
  "skills": [
   {
@@ -57,12 +57,6 @@
    "description": "Recap what was just explained in plain, no-jargon, no-fluff language — tailored for ADHD",
    "manual": false,
    "path": "~/.agents/skills/clairy"
-  },
-  {
-   "name": "clippy",
-   "description": "Send a task to the \"clippy\" Strawberry companion (solo-dev micro-app and product-opportunity evaluation). Use when the owner types /clippy or names clippy as the one to do the work.",
-   "manual": false,
-   "path": "~/.agents/skills/clippy"
   },
   {
    "name": "clutterless",
@@ -174,7 +168,7 @@
   },
   {
    "name": "gecko",
-   "description": "Send a task to the \"GECKO\" Strawberry companion (TechBBQ Life Science & Deeptech exhibitor and sponsor prospecting). Use when the owner types /gecko or names GECKO as the one to do the work.",
+   "description": "Send a task to the \"GECKO\" Strawberry companion. Sales companion for TechBBQ that finds, researches, and helps close exhibitors and sponsors for the Life Science & Deeptech summit at TechBBQ 2027. Use when the owner types /gecko or names GECKO as the one to do the work.",
    "manual": false,
    "path": "~/.agents/skills/gecko"
   },
@@ -300,7 +294,7 @@
   },
   {
    "name": "linq-me",
-   "description": "Send a task to the \"linq-me\" Strawberry companion (the owner's own LinkedIn posts: drafts, edits, reviews, monthly batches). Use when the owner types /linq-me or names linq-me as the one to do the work.",
+   "description": "Send a task to the \"linq-me\" Strawberry companion. LinkedIn writer for Lennert's own posts on hard tech, physical AI and the energy grid. Grows his reach so Twinton gets inbound, his events get sign-ups, and new opportunities find him. Writes posts only, no outreach. Use when the owner types /linq-me or names linq-me as the one to do the work.",
    "manual": false,
    "path": "~/.agents/skills/linq-me"
   },
@@ -413,12 +407,6 @@
    "path": "~/.agents/skills/ponytail-review"
   },
   {
-   "name": "ralf",
-   "description": "Send a task to the \"ralf inMotion\" Strawberry companion (deep, sourced research reports). Use when the owner types /ralf or names ralf inMotion as the one to do the work.",
-   "manual": false,
-   "path": "~/.agents/skills/ralf"
-  },
-  {
    "name": "redesign-existing-projects",
    "description": "Upgrades existing websites and apps to premium quality. Audits current design, identifies generic AI patterns, and applies high-end design standards without breaking functionality. Works with any CSS framework or vanilla CSS.",
    "manual": false,
@@ -447,18 +435,6 @@
    "description": "Turns research into a typeset PDF report (LaTeX, built with xelatex) in the house style of the Giving in Denmark and Tamari copycat-protection reports - draft label, open-questions box, answer first, numbered evidence sections, clickable [S1] citations, linked source list, optional project logo top right. Input is either the research in the current chat or a folder (or note) the owner points at. The research note is the only source of content; the template sets the form only. Use when the owner types /research-report, or asks to \"make a report/PDF of this research\", \"turn this into a report like the Giving in Denmark one\", \"compile the research into a .tex/.pdf\".",
    "manual": false,
    "path": "~/.agents/skills/research-report"
-  },
-  {
-   "name": "scoutyy",
-   "description": "Send a task to the \"scoutyy - Job Scout\" Strawberry companion (Copenhagen job scouting and the Baserow job intake table). Use when the owner types /scoutyy or names scoutyy - Job Scout as the one to do the work.",
-   "manual": false,
-   "path": "~/.agents/skills/scoutyy"
-  },
-  {
-   "name": "seavee",
-   "description": "Send a task to the \"seavee\" Strawberry companion (job fit against the owner's profile and skills bank, application material). Use when the owner types /seavee or names seavee as the one to do the work.",
-   "manual": false,
-   "path": "~/.agents/skills/seavee"
   },
   {
    "name": "session-search",
@@ -528,7 +504,7 @@
   },
   {
    "name": "strawberry",
-   "description": "Route a task to the right Strawberry companion through the `strawberry` CLI, never to whichever one is open in the sidebar. Use whenever the owner says \"/strawberry\", \"ask Strawberry\", \"have my companion…\", names a companion (linq-me, twinton, GECKO, scoutyy, seavee, ralf, clippy, tracy, Your Assistant), or asks for work one of them owns (LinkedIn posts, Twinton sales and RevOps, TechBBQ exhibitor prospecting, job scouting, deep research). Picks the companion from the routing table, pins it by id, and runs the task.",
+   "description": "Route a task to the right Strawberry companion (twinton, linq-me, GECKO) through the `strawberry` CLI, never to whichever one is open in the sidebar, and keep the CLI skills in step with the companions' own skill files. Use whenever the owner says \"/strawberry\", \"ask Strawberry\", \"have my companion…\", names a companion, or asks for work one of them owns (Twinton sales and RevOps, LinkedIn posts, TechBBQ exhibitor prospecting).",
    "manual": false,
    "path": "~/.agents/skills/strawberry"
   },
@@ -569,14 +545,8 @@
    "path": "~/.agents/skills/task-prd-creator"
   },
   {
-   "name": "tracy",
-   "description": "Send a task to the \"tracy: Market Intel\" Strawberry companion (competitor and market monitoring). Use when the owner types /tracy or names tracy: Market Intel as the one to do the work.",
-   "manual": false,
-   "path": "~/.agents/skills/tracy"
-  },
-  {
    "name": "twinton",
-   "description": "Send a task to the \"twinton\" Strawberry companion (Twinton sales: prospect research, pilot outreach drafts, call prep, the Revenue OS / RevOps GenTab). Use when the owner types /twinton or names twinton as the one to do the work.",
+   "description": "Send a task to the \"twinton\" Strawberry companion. Twinton's sales agent: researches Nordic manufacturers, drafts pilot outreach in Lennert's voice for his approval, preps and debriefs calls, and tracks the pipeline toward the first three pilots. Use when the owner types /twinton or names twinton as the one to do the work.",
    "manual": false,
    "path": "~/.agents/skills/twinton"
   },
@@ -585,12 +555,6 @@
    "description": "Apply plain, direct prose (Google Developer Documentation Style Guide) to any agent-authored text, such as briefs, project status, outreach drafts, reports, plans, docs and PR descriptions. Use whenever writing or editing prose meant for a human reader, not code. Do not use for commit messages or code comments (those follow their own conventions).",
    "manual": false,
    "path": "~/.agents/skills/writing-style"
-  },
-  {
-   "name": "your-assistant",
-   "description": "Send a task to the \"Your Assistant\" Strawberry companion (general browsing, screenshots, downloads, site QA, sign-ins). Use when the owner types /your-assistant or names Your Assistant as the one to do the work.",
-   "manual": false,
-   "path": "~/.agents/skills/your-assistant"
   },
   {
    "name": "youtube-shorts",

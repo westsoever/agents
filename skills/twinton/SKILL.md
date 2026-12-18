@@ -8,7 +8,7 @@ description: Send a task to the "twinton" Strawberry companion. Twinton's sales 
 
 Twinton's sales agent: researches Nordic manufacturers, drafts pilot outreach in Lennert's voice for his approval, preps and debriefs calls, and tracks the pipeline toward the first three pilots.
 
-Run `python3 ~/.agents/skills/strawberry/sync.py` first. If it changed this file, read it again before going on.
+Run `~/.agents/skills/strawberry/sync.sh` first. If it changed this file, read it again before going on.
 
 ## Default: hand the task to the companion
 

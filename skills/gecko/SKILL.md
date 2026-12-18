@@ -8,7 +8,7 @@ description: Send a task to the "GECKO" Strawberry companion. Sales companion fo
 
 Sales companion for TechBBQ that finds, researches, and helps close exhibitors and sponsors for the Life Science & Deeptech summit at TechBBQ 2027.
 
-Run `python3 ~/.agents/skills/strawberry/sync.py` first. If it changed this file, read it again before going on.
+Run `~/.agents/skills/strawberry/sync.sh` first. If it changed this file, read it again before going on.
 
 ## Default: hand the task to the companion
 

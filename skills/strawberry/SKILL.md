@@ -12,7 +12,7 @@ The `strawberry-browser` skill covers how the CLI works. `strawberry skills inst
 ## Step 0: sync
 
 ```bash
-python3 ~/.agents/skills/strawberry/sync.py
+~/.agents/skills/strawberry/sync.sh
 ```
 
 Strawberry is the source of truth. The script reads `strawberry companions --json` and each companion's folder, then rewrites the table below and the alias skills (`/twinton`, `/linq-me`, `/gecko`, one per companion). It removes the alias of a deleted companion. If it prints changes, re-read this file. Then run `~/.agents/install.sh` and `python3 ~/.agents/marketplace/build.py`, and commit `~/.agents` with explicit paths after a fetch.
@@ -22,6 +22,11 @@ The alias skills point at each companion's **live** skill files in Strawberry an
 ## Routing table
 
 <!-- table:start -->
+| Companion | Command | Id | What it does |
+|---|---|---|---|
+| **twinton** | `/twinton` | `10691142-1230-4e1b-8e61-ab6e22da598a` | Twinton's sales agent: researches Nordic manufacturers, drafts pilot outreach in Lennert's voice for his approval, preps and debriefs calls, and tracks the pipeline toward the first three pilots. |
+| **linq-me** | `/linq-me` | `448d22b0-d641-4bae-8dbe-7ed1381c4186` | LinkedIn writer for Lennert's own posts on hard tech, physical AI and the energy grid. Grows his reach so Twinton gets inbound, his events get sign-ups, and new opportunities find him. Writes posts only, no outreach. |
+| **GECKO** | `/gecko` | `44d5be7c-4346-42b7-b793-09093aea8fa5` | Sales companion for TechBBQ that finds, researches, and helps close exhibitors and sponsors for the Life Science & Deeptech summit at TechBBQ 2027. |
 <!-- table:end -->
 
 ## Steps
