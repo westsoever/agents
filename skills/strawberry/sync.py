@@ -93,7 +93,7 @@ Sometimes Claude Code does part of the work itself, for example editing its GenT
 1. Read `{d}/COMPANION.md` (its standing rules) and the `description` and `systemPrompt` in `{d}/companion.json`.
 2. Read and follow the companion's own skill files below. These are the files Strawberry runs. Same-named skills in `~/.agents/skills` (such as `cold`, `research` and `humanizer`) are different versions, so don't use those for this companion's work.
 {skill_lines}
-3. GenTabs: {gentab_lines} (folder `{d}/gentabs/`; pass the bare folder name to `strawberry.agentDb`).
+3. GenTabs: {gentab_lines} (folder `{d}/gentabs/`; pass the full absolute folder path as `genTab` to `strawberry.agentDb`; the bare name is refused).
 
 To change how this companion works, edit its files in Strawberry, never a copy here, so the browser and the CLI keep running the same instructions.
 

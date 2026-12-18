@@ -29,7 +29,7 @@ Sometimes Claude Code does part of the work itself, for example editing its GenT
 - `research`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/10691142-1230-4e1b-8e61-ab6e22da598a/skills/research/SKILL.md`
 - `twinton-sales-agent`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/10691142-1230-4e1b-8e61-ab6e22da598a/skills/twinton-sales-agent/SKILL.md`
 - `linkedin-browser`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/10691142-1230-4e1b-8e61-ab6e22da598a/skills/linkedin-browser/SKILL.md`
-3. GenTabs: `revenue-os` (folder `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/10691142-1230-4e1b-8e61-ab6e22da598a/gentabs/`; pass the bare folder name to `strawberry.agentDb`).
+3. GenTabs: `revenue-os` (folder `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/10691142-1230-4e1b-8e61-ab6e22da598a/gentabs/`; pass the full absolute folder path as `genTab` to `strawberry.agentDb`; the bare name is refused).
 
 To change how this companion works, edit its files in Strawberry, never a copy here, so the browser and the CLI keep running the same instructions.
 
