@@ -1,26 +1,20 @@
 {
- "generated": "2026-12-19 15:19",
+ "generated": "2026-12-19 15:25",
  "source": "~/.agents/skills",
- "count": 61,
+ "count": 53,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
  "skills": [
-  {
-   "name": "active-plan",
-   "description": "Load the active project, reconcile with reality, pick next task and execute. Creates the project on first use.",
-   "manual": false,
-   "path": "~/.agents/skills/active-plan"
-  },
-  {
-   "name": "ad-execute",
-   "description": "Cut through context loss — reconcile the current plan file, CLAUDE.md, and claude-mem into a short TL;DR plus ready-to-paste agent prompts for what's actually left",
-   "manual": false,
-   "path": "~/.agents/skills/ad-execute"
-  },
   {
    "name": "advise",
    "description": "Use whenever the owner points at one or more sessions or agents (an @Name, a background, cron or Paperclip agent) and hands them over to be kept going, supervised, decided for or followed up on, for example \"/advise @Name [goal]\", \"advise @X\", \"take over @X and see it through\", \"keep tabs on @X and report back when it's done\", \"implement this through @Helper and take decisions for it\", or \"did the cron session push anything? follow up with it\". Best run in a Fable session next to Opus or Sonnet working sessions. It takes every decision the sessions ask for, reviews their work for quality, keeps them going until the goal is verified done, then writes a short handoff report, so the owner can forget them. /master auto also uses its consult mode for single hard decisions. For an overview of all sessions, use /master.",
    "manual": false,
    "path": "~/.agents/skills/advise"
+  },
+  {
+   "name": "anatomy",
+   "description": "Build crafted, highly detailed, interactive isometric SVG figures that explain a technical idea as a real physical object (a test rig, a dial gauge, a cabinet of drawers, a plotter, a lock), with many small precise solid parts, four-tone shading, correct painter's order, a framed card with title, hint and live readout, and calm eased motion. Use this whenever someone wants an isometric illustration, an explanatory diagram or figure for docs, a blog post, a landing page or an article, a \"Linear-style\" or \"premium\" technical drawing, an interactive explainer, or an SVG that shows how a system, algorithm or component works, even if they never say \"isometric\". Works framework-free (TypeScript/JS that writes SVG and HTML) and in React/Next.js, and can add realistic WebGL shaders (fire, exhaust, water, caustics, lamp light) that live inside the drawing in the same isometric perspective. Also prints a figure as an A4 PDF (poster, drawing or handout) and publishes it to the Anatomy community gallery when asked.",
+   "manual": false,
+   "path": "~/.agents/skills/anatomy"
   },
   {
    "name": "better-writing",
@@ -45,12 +39,6 @@
    "description": "Delegate reading of large files or many files to the cheap bulk-reader subagent (Haiku) instead of loading them into the main context. Use when a question spans several files, a file is long (over ~400 lines), or you need an overview of a folder, a codebase, a log or a long document, and you will not edit the text you are reading. Also explains the big-read-guard hook that blocks whole-file reads of large files, and how to tune or turn it off.",
    "manual": false,
    "path": "~/.agents/skills/bulk-read"
-  },
-  {
-   "name": "clairy",
-   "description": "Recap what was just explained in plain, no-jargon, no-fluff language — tailored for ADHD",
-   "manual": false,
-   "path": "~/.agents/skills/clairy"
   },
   {
    "name": "clutterless",
@@ -107,22 +95,10 @@
    "path": "~/.agents/skills/factory"
   },
   {
-   "name": "find-skills",
-   "description": "Helps users discover and install agent skills when they ask questions like \"how do I do X\", \"find a skill for X\", \"is there a skill that can...\", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill.",
-   "manual": false,
-   "path": "~/.agents/skills/find-skills"
-  },
-  {
    "name": "gecko",
    "description": "Send a task to the \"GECKO\" Strawberry companion. Sales companion for TechBBQ that finds, researches, and helps close exhibitors and sponsors for the Life Science & Deeptech summit at TechBBQ 2027. Use when the owner types /gecko or names GECKO as the one to do the work.",
    "manual": false,
    "path": "~/.agents/skills/gecko"
-  },
-  {
-   "name": "goldfish",
-   "description": "Search and reconstruct the user's past on-screen activity with Goldfish, their local personal memory of what they do on this computer (apps, documents, browser pages, chats, meetings), plus an entity wiki about the people and projects in their life and passive time tracking. Use whenever the user references something they personally did, saw, or read — \"what was I working on\", \"find that thing I read\", \"who is X\", \"how much time did I spend on Y\" — or when their real context would improve the answer, even when Goldfish is not mentioned by name.",
-   "manual": false,
-   "path": "~/.agents/skills/goldfish"
   },
   {
    "name": "grill-me",
@@ -153,12 +129,6 @@
    "description": "Send a task to the \"linq-me\" Strawberry companion. LinkedIn writer for Lennert's own posts on hard tech, physical AI and the energy grid. Grows his reach so Twinton gets inbound, his events get sign-ups, and new opportunities find him. Writes posts only, no outreach. Use when the owner types /linq-me or names linq-me as the one to do the work.",
    "manual": false,
    "path": "~/.agents/skills/linq-me"
-  },
-  {
-   "name": "llm-scraper",
-   "description": "Fetch a webpage with a real browser (Playwright) and return it as markdown, or extract structured JSON from it with Claude, using mishushakov/llm-scraper. Use when asked to scrape a site, turn a URL into markdown, or pull fields (prices, lists, contacts) out of a page, especially JS-rendered pages that a plain fetch misses.",
-   "manual": false,
-   "path": "~/.agents/skills/llm-scraper"
   },
   {
    "name": "lol",
@@ -225,12 +195,6 @@
    "description": "Prepare and ship a cmux release end-to-end: choose the next version, curate user-facing changelog entries, bump versions, open and monitor a release PR, merge, tag, and verify published artifacts. Use when asked to cut, prepare, publish, or tag a new release.",
    "manual": false,
    "path": "~/.agents/skills/release"
-  },
-  {
-   "name": "repo-health",
-   "description": "Repo hygiene audit of the docs — orphaned docs, stale docs, a stale plan file, and broken links — ending in a fix list. Use when asked to check repo health, audit the docs, or find broken links.",
-   "manual": false,
-   "path": "~/.agents/skills/repo-health"
   },
   {
    "name": "research",
@@ -329,12 +293,6 @@
    "path": "~/.agents/skills/tamari-release"
   },
   {
-   "name": "task-prd-creator",
-   "description": "Use this skill when users request new features, enhancements, bug fixes, or any work that needs planning. Creates structured task files and PRDs (Product Requirements Documents) before implementation. Activates for \"I want to add X\", \"implement Y\", \"create a task for Z\", \"plan this feature\", or any feature request.",
-   "manual": false,
-   "path": "~/.agents/skills/task-prd-creator"
-  },
-  {
    "name": "turtleneck",
    "description": "A senior designer's second opinion on a screen or flow - where people will get stuck, what to fix first and what to keep - covering usability, layout that changes the task, copy, and accessibility basics (contrast, focus, keyboard, labels). Use for design critiques and pre-ship reviews of UI code, app URLs, Figma links or screenshots, and for requests like 'review index.html', 'review this page', 'feedback on this design', 'what would you change', 'is this ready to ship', 'can people actually use this', 'can people use this', 'UX review', 'heuristic evaluation', 'usability audit'. A bare file path or attachment alone is not a review request, and a full WCAG compliance audit needs a dedicated tool. Levels are lite, full (default) and ultra.",
    "manual": false,
@@ -363,12 +321,6 @@
    "description": "Apply plain, direct prose (Google Developer Documentation Style Guide) to any agent-authored text, such as briefs, project status, outreach drafts, reports, plans, docs and PR descriptions. Use whenever writing or editing prose meant for a human reader, not code. Do not use for commit messages or code comments (those follow their own conventions).",
    "manual": false,
    "path": "~/.agents/skills/writing-style"
-  },
-  {
-   "name": "zlibrary",
-   "description": "Search and download books (EPUB/PDF/MOBI) from Z-Library by title, author or ISBN, and return a local file path. Use whenever the user asks to find, look up, borrow, fetch, or download a book or ebook — e.g. \"download 《xxx》\", \"find this book on z-library\", \"get me the PDF of <title>\", \"搜一下这本书\", \"帮我下载这本书\", \"找找有没有 epub\". Also use for listing a book's available formats or checking remaining Z-Library download quota.",
-   "manual": false,
-   "path": "~/.agents/skills/zlibrary"
   }
  ]
 }
