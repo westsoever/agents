@@ -115,6 +115,7 @@ tags:
   - clippings
 ---
 Map: [[Areas and Resources]]
+Related: [[<existing note>]], [[<existing note>]]
 
 <the clip, as Defuddle returned it, minus the `%%` and `<!-- -->` markers>
 ```
@@ -168,6 +169,8 @@ If a fetch fails, is login-walled or paywalled: don't retry, don't try workaroun
 
 Leave out the `Map:` line when the vault has no "Areas and Resources" note (soii's template has no maps folder).
 
+**Related notes:** every note you file in the Library (a fetched page, a moved clipping, an Instagram post, a `library` triage verdict) also gets a `Related:` line, directly after `Map:`, with 2–3 links to existing notes. Follow `related.md` (next to this file) once per note, before writing it; if the vault has no `04-Resources/`, skip it. Link only notes you checked resolve; with none clearly relevant, leave the line out and say so in the report.
+
 ## 4. Tasks go to Asana
 
 Every captured task, job post and check-out is first triaged (4a). Only the ones the triage keeps become, or for a capture stay, tasks in the Asana project Hotlist (4b). Never write a task note: `03-Areas/Tasks/` is read-only history.
@@ -210,7 +213,7 @@ One table: *queue/clipping → destination → type/kind (and `Not clipped:` rea
 
 Goal counts first: `bun 09-agents/goal-log/goal-log.ts apply <the capture paths in the plan>`, or `bun 09-agents/goal-log/goal-log.ts render` when `scan` found none. `apply` adds the Log lines, archives the captures and redraws every count goal (so a day without entries reads 0%); its `changed` list is the paths to commit. (How it reads counts and times: `.claude/skills/goal-log/SKILL.md`.)
 
-1. Create the notes and folders. Move clippings with `git mv`, then add `type:` and the Map line. Carry out each triage verdict (section 4a: send, merge, Library note or archive), then `git mv` its Inbox note to `08-Archive/Inbox/` (queue notes: step 3).
+1. Create the notes and folders. Move clippings with `git mv`, then add `type:`, the Map line and the `Related:` line (`related.md`). Carry out each triage verdict (section 4a: send, merge, Library note or archive), then `git mv` its Inbox note to `08-Archive/Inbox/` (queue notes: step 3).
 2. If `07-Maps/Areas and Resources.md` exists, add each new Library note to it under a `Library` heading (create the heading if missing; follow the link style already in the file). Append at the end of that list, below the `![[Library.base]]` embed and its intro line, never above them. The base already lists every Library note from its frontmatter, so the line's job is the one-line takeaway. Otherwise skip this step.
 3. Archive each handled queue note: `git mv` it to `08-Archive/agent-queue/`, set `status: done`, add `filed_to: "[[<new note>]]"` (for a triaged task, the `filed_to:` form in the 4a table).
 4. Commit only the paths you touched: `git add <paths> && git commit -m "unbox: file N inbox items"`. Don't push.
@@ -223,4 +226,4 @@ Goal counts first: `bun 09-agents/goal-log/goal-log.ts apply <the capture paths 
 
 ## 7. Report
 
-Six lines at most: filed (n, by folder), goal counts logged (n, with each goal's total today), Hotlist (n updated, n new, with their HOT IDs and Prio), triage (n kept, n merged, n to the Library, n archived, with the archived items' reasons), couldn't clip (n, why), Asana completed (n dropped, n merged), left in the Inbox (n, why; add "n left for the clutch runner (and n left for the auto lane)" if there were `clutch: true` notes). Then: `git push` when you're ready.
+Six lines at most: filed (n, by folder; n with a `Related:` line, n without and why), goal counts logged (n, with each goal's total today), Hotlist (n updated, n new, with their HOT IDs and Prio), triage (n kept, n merged, n to the Library, n archived, with the archived items' reasons), couldn't clip (n, why), Asana completed (n dropped, n merged), left in the Inbox (n, why; add "n left for the clutch runner (and n left for the auto lane)" if there were `clutch: true` notes). Then: `git push` when you're ready.

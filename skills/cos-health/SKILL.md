@@ -58,6 +58,10 @@ Read `$VAULT/.claude/soii-health.local.md` and run **every** check it describes.
 
 Run `soii view list --json`. Report every entry in `empty` and every pair in `similar` (with overlap). Suggest removing one of each; removing is the owner's call. Leave the section out when both are empty.
 
+## 3d. Random revisit (report only)
+
+Steph Ango's "random revisit": a few notes nobody reread, checked for links they lack. Pick 5 notes at random (`shuf -n 5`, or `python3 -c` with `random.sample` on macOS) from `04-Resources/Library/`, `06-Wiki/concepts/` and `05-Knowledge/` (not `People/`, not Templates) that link to nothing but their map. For each, name up to 3 existing notes it should link to, found by shared title words, tags or `type`, with one short reason each. Report only, under **Random revisit**; never add the links yourself. The owner adds them, or hands the list to the linking work in `/research` and `/cos-unbox`.
+
 ## 4. Fix only what is safe
 
 Branch first (same name the earlier weekly runs used, so the SINCE lookup stays continuous):
@@ -123,6 +127,9 @@ Map: [[Home]]
 
 ## Needs you
 - Short bullets, paths only, no note contents: broken frontmatter, unknown types, broken links, inbox older than 14 days, orphans, **This vault's checks**, views, missing-property counts.
+
+## Random revisit
+- `path` → [[Suggested link]]: reason (up to 3 per note, 5 notes).
 
 Checker before: E errors, W warnings · after: E errors, W warnings
 Pull request: PR_URL_PLACEHOLDER

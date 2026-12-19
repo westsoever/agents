@@ -113,9 +113,10 @@ category:
 ---
 # <Title>
 Map: [[Areas and Resources]]
+Related: [[<existing note>]], [[<existing note>]]
 ```
 
-The `# Title` goes on the line directly after the closing `---`, then the `Map:` line, then the body from step 6. Fill `authors`, `year`, `venue`, `url` and `doi` only when the note centres on one paper; otherwise leave them empty. Add a `Related:` line with `[[wikilinks]]` to vault notes from step 2, and a `Task:` line if a backlog task asked for this research. Do not commit unless asked.
+The `# Title` goes on the line directly after the closing `---`, then the `Map:` line, then the body from step 6. Fill `authors`, `year`, `venue`, `url` and `doi` only when the note centres on one paper; otherwise leave them empty. Fill the `Related:` line by `~/.agents/skills/cos-unbox/related.md`: 2–3 links to existing vault notes, each clearly relevant and checked to resolve (the notes you found in step 2 are the first candidates; leave the line out if none fits). Add a `Task:` line if a backlog task asked for this research. Do not commit unless asked.
 
 ## 9. Report
 
