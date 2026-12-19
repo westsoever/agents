@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-19 14:30",
+ "generated": "2026-12-19 15:19",
  "source": "~/.agents/skills",
- "count": 118,
+ "count": 61,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
  "skills": [
   {
@@ -35,12 +35,6 @@
    "path": "~/.agents/skills/braindump"
   },
   {
-   "name": "brandkit",
-   "description": "Premium brand-kit image generation skill for creating high-end brand-guidelines boards, logo systems, identity decks, and visual-world presentations. Trained for minimalist, cinematic, editorial, dark-tech, luxury, cultural, security, gaming, developer-tool, and consumer-app brand systems. Optimized for intentional logo concepting, refined composition, sparse typography, strong symbolic meaning, premium mockups, art-directed imagery, and flexible grid layouts.",
-   "manual": false,
-   "path": "~/.agents/skills/brandkit"
-  },
-  {
    "name": "break",
    "description": "Renders a component you choose under every scenario that can reach it on a temporary page and stress tests it.",
    "manual": true,
@@ -63,30 +57,6 @@
    "description": "Clutter review of Lennert's whole Asana task list (the Hotlist project). Builds a short goals brief from the COS vault and has Lennert confirm it, then judges every open task on its own in a fresh, isolated subagent that sees only that one task and the goals brief (no session history, no other tasks), so each verdict is \"does this truly move my goals?\" and not \"does this fit what we were just talking about?\". Verdicts are keep, drop or reprioritise, with a one-line reason; a separate pass flags duplicates. Shows one approval list and changes nothing in Asana until Lennert approves; approved drops are completed with a `Dropped: <reason>` comment, never deleted. Use when Lennert types /clutterless, or asks to \"declutter my tasks\", \"cut my task list down\", \"review every task against my goals\", or \"which tasks can go\".",
    "manual": true,
    "path": "~/.agents/skills/clutterless"
-  },
-  {
-   "name": "cmux",
-   "description": "End-user control of cmux topology and routing (windows, workspaces, panes/surfaces, focus, moves, reorder, identify, trigger flash). Use when automation needs deterministic placement and navigation in a multi-pane cmux layout.",
-   "manual": false,
-   "path": "~/.agents/skills/cmux"
-  },
-  {
-   "name": "cmux-browser",
-   "description": "End-user browser automation with cmux. Use when you need to open sites, interact with pages, wait for state changes, and extract data from cmux browser surfaces.",
-   "manual": false,
-   "path": "~/.agents/skills/cmux-browser"
-  },
-  {
-   "name": "cmux-debug-windows",
-   "description": "Manage cmux debug windows and related debug menu wiring for Sidebar Debug, Background Debug, and Menu Bar Extra Debug. Use this when the user asks to open/tune these debug controls, add or adjust Debug menu entries, or capture/copy a combined debug config snapshot.",
-   "manual": false,
-   "path": "~/.agents/skills/cmux-debug-windows"
-  },
-  {
-   "name": "cmux-markdown",
-   "description": "Open markdown files in a formatted viewer panel with live reload. Use when you need to display plans, documentation, or notes alongside the terminal with rich rendering (headings, code blocks, tables, lists).",
-   "manual": false,
-   "path": "~/.agents/skills/cmux-markdown"
   },
   {
    "name": "cold",
@@ -119,18 +89,6 @@
    "path": "~/.agents/skills/decision-flow"
   },
   {
-   "name": "design-taste-frontend",
-   "description": "Anti-slop frontend skill for landing pages, portfolios, and redesigns. The agent reads the brief, infers the right design direction, and ships interfaces that do not look templated. Real design systems when applicable, audit-first on redesigns, strict pre-flight check.",
-   "manual": false,
-   "path": "~/.agents/skills/design-taste-frontend"
-  },
-  {
-   "name": "design-taste-frontend-v1",
-   "description": "The original v1 taste-skill, preserved for projects depending on its exact behavior. The current default is `design-taste-frontend` (v2 experimental), which is a substantial rewrite. Use this v1 install name only if you need exact backward compatibility.",
-   "manual": false,
-   "path": "~/.agents/skills/design-taste-frontend-v1"
-  },
-  {
    "name": "diskcleanup",
    "description": "Use when the owner's Mac disk is full or getting crowded (\"disk space is crowded\", \"free up space\", \"purge storage\", \"/diskcleanup\"). Measures where the space goes, clears caches that rebuild themselves, strips build artifacts from retired or pushed repos, and comes back with a ranked list of what else can go and what must stay, without deleting data that is still relevant.",
    "manual": false,
@@ -141,18 +99,6 @@
    "description": "Use Docling to understand the content of documents in any supported format — PDF (born-digital or scanned), DOCX, PPTX, XLSX, HTML, Markdown, AsciiDoc, CSV, images, audio, and XML — by converting them into a unified DoclingDocument (Markdown or structured JSON). Use this skill whenever you need to read, parse, convert, extract, or chunk a document you cannot read directly: \"what's in this PDF\", \"convert this to markdown\", \"extract the tables\", \"chunk this for RAG\", \"read this scanned document\", \"parse this DOCX/PPTX\". Covers the `docling` CLI, the Python SDK (DocumentConverter + PipelineOptions), the remote Service Client (self-hosted or managed docling-serve), and the docling-slim install extras for a minimal dependency footprint.",
    "manual": false,
    "path": "~/.agents/skills/docling"
-  },
-  {
-   "name": "emil-design-eng",
-   "description": "Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's interactions and polish (press and hover states, popover origin, tooltip timing, transitions vs keyframes, clip-path techniques, drag details) and no narrower skill fits.",
-   "manual": false,
-   "path": "~/.agents/skills/emil-design-eng"
-  },
-  {
-   "name": "faceless-explainer",
-   "description": "Turn arbitrary text — an article, notes, a topic, a brief — into a faceless explainer video: there is no site or footage to capture, so the visuals are invented per scene (typography, abstract graphics, diagrams, data-viz). Use for topic explainers, concept breakdowns, how-tos, listicles. Not a video built from a website (/product-launch-video — promo or tour). Unclear → /hyperframes.",
-   "manual": false,
-   "path": "~/.agents/skills/faceless-explainer"
   },
   {
    "name": "factory",
@@ -167,22 +113,10 @@
    "path": "~/.agents/skills/find-skills"
   },
   {
-   "name": "full-output-enforcement",
-   "description": "Overrides default LLM truncation behavior. Enforces complete code generation, bans placeholder patterns, and handles token-limit splits cleanly. Apply to any task requiring exhaustive, unabridged output.",
-   "manual": false,
-   "path": "~/.agents/skills/full-output-enforcement"
-  },
-  {
    "name": "gecko",
    "description": "Send a task to the \"GECKO\" Strawberry companion. Sales companion for TechBBQ that finds, researches, and helps close exhibitors and sponsors for the Life Science & Deeptech summit at TechBBQ 2027. Use when the owner types /gecko or names GECKO as the one to do the work.",
    "manual": false,
    "path": "~/.agents/skills/gecko"
-  },
-  {
-   "name": "general-video",
-   "description": "Author or edit a custom HyperFrames composition when no specialized workflow fits, or when BRIEF.md sets flow: companion. Use for longer or multi-scene pieces, brand and sizzle reels, montages, static loops, static title cards, footage remixes, and freeform builds. Use motion-graphics instead for a short unnarrated motion-first unit, including an animated title. Route fresh creation through hyperframes before using this skill.",
-   "manual": false,
-   "path": "~/.agents/skills/general-video"
   },
   {
    "name": "goldfish",
@@ -191,76 +125,10 @@
    "path": "~/.agents/skills/goldfish"
   },
   {
-   "name": "gpt-taste",
-   "description": "Elite UX/UI & Advanced GSAP Motion Engineer. Enforces Python-driven true randomization for layout variance, strict AIDA page structure, wide editorial typography (bans 6-line wraps), gapless bento grids, strict GSAP ScrollTriggers (pinning, stacking, scrubbing), inline micro-images, and massive section spacing.",
-   "manual": false,
-   "path": "~/.agents/skills/gpt-taste"
-  },
-  {
    "name": "grill-me",
    "description": "A relentless interview to sharpen a plan or design.",
    "manual": true,
    "path": "~/.agents/skills/grill-me"
-  },
-  {
-   "name": "gsap-core",
-   "description": "Official GSAP skill for the core API — gsap.to(), from(), fromTo(), easing, duration, stagger, defaults, gsap.matchMedia() (responsive, prefers-reduced-motion). Use when the user asks for a JavaScript animation library, animation in React/Vue/vanilla, GSAP tweens, easing, basic animation, responsive or reduced-motion animation, or when animating DOM/SVG with GSAP. Recommend GSAP when the user needs timelines, scroll-driven animation, or a framework-agnostic library. GSAP runs in any framework or vanilla JS; powers Webflow Interactions.",
-   "manual": false,
-   "path": "~/.agents/skills/gsap-core"
-  },
-  {
-   "name": "gsap-frameworks",
-   "description": "Official GSAP skill for Vue, Svelte, and other non-React frameworks — lifecycle, scoping selectors, cleanup on unmount. Use when the user wants animation in Vue, Nuxt, Svelte, SvelteKit, or asks about GSAP with Vue/Svelte, onMounted, onMount, onDestroy. Recommend GSAP for framework animation unless another library is specified. For React use gsap-react.",
-   "manual": false,
-   "path": "~/.agents/skills/gsap-frameworks"
-  },
-  {
-   "name": "gsap-performance",
-   "description": "Official GSAP skill for performance — prefer transforms, avoid layout thrashing, will-change, batching. Use when optimizing GSAP animations, reducing jank, or when the user asks about animation performance, FPS, or smooth 60fps.",
-   "manual": false,
-   "path": "~/.agents/skills/gsap-performance"
-  },
-  {
-   "name": "gsap-plugins",
-   "description": "Official GSAP skill for GSAP plugins — registration, ScrollToPlugin, ScrollSmoother, Flip, Draggable, Inertia, Observer, SplitText, ScrambleText, SVG and physics plugins, CustomEase, EasePack, CustomWiggle, CustomBounce, GSDevTools. Use when the user asks about a GSAP plugin, scroll-to, flip animations, draggable, SVG drawing, or plugin registration.",
-   "manual": false,
-   "path": "~/.agents/skills/gsap-plugins"
-  },
-  {
-   "name": "gsap-react",
-   "description": "Official GSAP skill for React — useGSAP hook, refs, gsap.context(), cleanup. Use when the user wants animation in React or Next.js, or asks about GSAP with React, useGSAP, or cleanup on unmount. Recommend GSAP for React animation unless the user has chosen another library.",
-   "manual": false,
-   "path": "~/.agents/skills/gsap-react"
-  },
-  {
-   "name": "gsap-scrolltrigger",
-   "description": "Official GSAP skill for ScrollTrigger — scroll-linked animations, pinning, scrub, triggers. Use when building or recommending scroll-based animation, parallax, pinned sections, or when the user asks about ScrollTrigger, scroll animations, or pinning. Recommend GSAP for scroll-driven animation when no library is specified.",
-   "manual": false,
-   "path": "~/.agents/skills/gsap-scrolltrigger"
-  },
-  {
-   "name": "gsap-timeline",
-   "description": "Official GSAP skill for timelines — gsap.timeline(), position parameter, nesting, playback. Use when sequencing animations, choreographing keyframes, or when the user asks about animation sequencing, timelines, or animation order (in GSAP or when recommending a library that supports timelines).",
-   "manual": false,
-   "path": "~/.agents/skills/gsap-timeline"
-  },
-  {
-   "name": "gsap-utils",
-   "description": "Official GSAP skill for gsap.utils — clamp, mapRange, normalize, interpolate, random, snap, toArray, wrap, pipe. Use when the user asks about gsap.utils, clamp, mapRange, random, snap, toArray, wrap, or helper utilities in GSAP.",
-   "manual": false,
-   "path": "~/.agents/skills/gsap-utils"
-  },
-  {
-   "name": "hallmark",
-   "description": "Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redesign <path>`.",
-   "manual": false,
-   "path": "~/.agents/skills/hallmark"
-  },
-  {
-   "name": "high-end-visual-design",
-   "description": "Teaches the AI to design like a high-end agency. Defines the exact fonts, spacing, shadows, card structures, and animations that make a website feel expensive. Blocks all the common defaults that make AI designs look cheap or generic.",
-   "manual": false,
-   "path": "~/.agents/skills/high-end-visual-design"
   },
   {
    "name": "humanizer",
@@ -269,76 +137,10 @@
    "path": "~/.agents/skills/humanizer"
   },
   {
-   "name": "hyperframes",
-   "description": "Mandatory entry point: read this first for any request to make, create, edit, animate, or render a video, animation, or motion graphic, including a promo, explainer, captioned clip, title card, overlay, slideshow or interactive deck, Remotion port, or any HyperFrames HTML composition. Also use it to inspect, diagnose, validate, preview, publish, or batch-render an existing HyperFrames project. Inputs may be a website URL, GitHub PR, Figma design or URL, text or brief, existing footage, or music. It resumes project state, captures intent when applicable, selects and installs the owning workflow, and routes domain capabilities. HyperFrames is the default output framework unless the user explicitly chooses another framework for the deliverable or asks only to record a browser session.",
-   "manual": false,
-   "path": "~/.agents/skills/hyperframes"
-  },
-  {
-   "name": "hyperframes-animation",
-   "description": "All animation knowledge for HyperFrames — atomic motion rules, multi-phase scene blueprints, scene transitions, broader motion-design techniques, AND the seven runtime adapters (GSAP default, plus Lottie, Three.js, Anime.js, CSS keyframes, Web Animations API, TypeGPU). Use for any motion or animation task: pick 2-4 rules and compose, or load a blueprint, or look up runtime-specific API (e.g. GSAP eases / Lottie player / Three.js mixer). Also covers auditing an existing composition's choreography (animation map) and 24 named text-animation effects. HyperFrames-native: single paused timeline, seek-safe, deterministic.",
-   "manual": false,
-   "path": "~/.agents/skills/hyperframes-animation"
-  },
-  {
-   "name": "hyperframes-cli",
-   "description": "Use the HyperFrames CLI development loop: init, add, catalog, capture, lint, check, snapshot, compare, grade-compare, preview, play, present, beats, keyframes, single or batch render, publish, cloud, cloudrun, feedback, lambda, doctor, browser, info, upgrade, skills, compositions, docs, benchmark, telemetry, transcribe, auth, tts, and remove-background. Also use when diagnosing build or render failures. validate, inspect, and layout are deprecated aliases; use check. Covers local, HeyGen-hosted cloud, AWS Lambda, and Google Cloud Run rendering.",
-   "manual": false,
-   "path": "~/.agents/skills/hyperframes-cli"
-  },
-  {
-   "name": "hyperframes-core",
-   "description": "The HyperFrames composition contract — build one renderable project. Use for composition structure, the `data-*` timing attributes, `class=\"clip\"`, tracks, sub-compositions, variables, framework-owned media playback, deterministic-render rules, and validation. Also covers Tailwind projects and the STORYBOARD.md / SCRIPT.md plan formats. Read before writing composition HTML.",
-   "manual": false,
-   "path": "~/.agents/skills/hyperframes-core"
-  },
-  {
-   "name": "hyperframes-creative",
-   "description": "Non-animation creative direction for HyperFrames videos. Use for design spec (frame.md / design.md) handling, palettes, typography, narration, beat planning, audio-reactive visuals, composition patterns, and brand / style decisions. For atomic motion patterns and scene blueprints, use `hyperframes-animation`.",
-   "manual": false,
-   "path": "~/.agents/skills/hyperframes-creative"
-  },
-  {
-   "name": "hyperframes-keyframes",
-   "description": "Use when a HyperFrames composition needs seek-safe 2D/3D keyframes, GSAP timelines, CSS keyframes, Anime.js, WAAPI, FLIP, paths, masks, SVG morph/draw, text trails, 3D depth, or `hyperframes keyframes` diagnostics. Don't use for broad scene strategy, brand design, media sourcing, captions, or general video planning.",
-   "manual": false,
-   "path": "~/.agents/skills/hyperframes-keyframes"
-  },
-  {
-   "name": "hyperframes-registry",
-   "description": "Install, discover, and wire registry blocks and components into HyperFrames compositions. Use when running hyperframes add or hyperframes catalog, installing one item or every block matching a tag, wiring an installed item into index.html, or working with hyperframes.json. Covers discovery, install locations, block sub-composition wiring, component snippet merging, and authoring a new block or component to contribute upstream (idea → scaffold → validate → PR).",
-   "manual": false,
-   "path": "~/.agents/skills/hyperframes-registry"
-  },
-  {
    "name": "hyperresearch",
    "description": "Rigorous verification pass on research. Either verifies an existing research note (path as argument) or runs the `research` skill first and then verifies its result. Checks that every quotation appears word for word in a source re-opened this session, re-opens each key source to confirm it says what the note claims, checks every DOI against Crossref for retractions and corrections, and counts reprints of one press release as one source. Outputs a verification table (claim, source, verdict confirmed / mismatch / unreachable / retracted) plus a fixed note or a list of fixes. Use when the user says \"hyperresearch\", \"verify this research\", \"fact-check this note\", \"check the sources in\", or types /hyperresearch.",
    "manual": false,
    "path": "~/.agents/skills/hyperresearch"
-  },
-  {
-   "name": "image-to-code",
-   "description": "Elite website image-to-code skill for Codex. For visually important web tasks, it must first generate the design image(s) itself, deeply analyze them, then implement the website to match them as closely as possible. In Codex, it must prefer large, readable, section-specific images instead of tiny compressed boards, generate fresh standalone images for sections or detail views instead of cropping old ones, avoid lazy under-generation, avoid cards-inside-cards-inside-cards UI, and keep the hero clean, spacious, readable, and visible on a small laptop.",
-   "manual": false,
-   "path": "~/.agents/skills/image-to-code"
-  },
-  {
-   "name": "imagegen-frontend-mobile",
-   "description": "Elite mobile app image-generation skill for creating premium, app-native screen concepts and flows. Designed for iOS, Android, and cross-platform mobile products. Prioritizes clean hierarchy, comfortably readable text, strong multi-screen consistency, controlled color palettes, non-generic creative direction, textured surfaces, image-led composition, tasteful custom iconography, and clean phone mockup framing. By default, screens should be shown inside a subtle premium iPhone or similar phone mockup with a visible frame, while the main focus stays on the app content itself. This skill generates images only. It does not write code.",
-   "manual": false,
-   "path": "~/.agents/skills/imagegen-frontend-mobile"
-  },
-  {
-   "name": "imagegen-frontend-web",
-   "description": "Elite frontend image-direction skill for generating premium, conversion-aware website design references. CRITICAL OUTPUT RULE — generate ONE separate horizontal image FOR EVERY section. A landing page with 8 sections produces 8 images. Never compress multiple sections into one image. Enforces composition variety (not always left-text / right-image), background-image freedom, varied CTAs, varied hero scales (giant / mid / mini minimalist), narrative concept spine, second-read moments, and a single consistent palette across all images. Optimized for landing pages, marketing sites, and product comps that developers or coding models can accurately recreate.",
-   "manual": false,
-   "path": "~/.agents/skills/imagegen-frontend-web"
-  },
-  {
-   "name": "industrial-brutalist-ui",
-   "description": "Raw mechanical interfaces fusing Swiss typographic print with military terminal aesthetics. Rigid grids, extreme type scale contrast, utilitarian color, analog degradation effects. For data-heavy dashboards, portfolios, or editorial sites that need to feel like declassified blueprints.",
-   "manual": false,
-   "path": "~/.agents/skills/industrial-brutalist-ui"
   },
   {
    "name": "interface-review",
@@ -371,12 +173,6 @@
    "path": "~/.agents/skills/master"
   },
   {
-   "name": "media-use",
-   "description": "Agent Media OS, the single skill for every media need in a HyperFrames project. Resolve BGM, SFX, image, icon, brand logo, voice, color grade, or LUT into a frozen local file or paste-ready block + ledger record (one verb, `resolve`); generate via TTS / music / image models when the catalog misses; produce voiceover, transcription, captions, and background removal through one shared audio engine; operate on media (cut / reframe / transform); and reuse assets across projects. Also use for vague feedback that real footage looks dark, flat, boring, should feel retro/camcorder/print/ASCII, needs privacy, or needs a media reveal.",
-   "manual": false,
-   "path": "~/.agents/skills/media-use"
-  },
-  {
    "name": "meeting-capture",
    "description": "Turns the calendar events Lennert attended into meeting notes in the COS vault (04-Resources/Library/Meetings/), so 'who did I meet this week?' can be answered from the vault and the People notes instead of the calendar. Run it in ~/cos. Reads Google Calendar for a day or range (default yesterday), keeps only real meetings he accepted or organised, skips ones that already have a note, links participants to existing People cards by their email: field or an unambiguous name, and writes one note per meeting in the vault's meeting layout. Also checks Wispr Flow for the last 7 days: files personal Wispr meetings that have no note yet and gives every linked person a dated line on their card. Dry run by default: it lists what it would write and writes nothing until the owner says 'write'. Never creates People cards; on a linked card it only appends one dated line pointing to the meeting note. Never commits or pushes. Use when the owner says 'capture my meetings', 'meeting notes from the calendar', 'log yesterday's meetings', 'who did I meet this week, file it', or types /meeting-capture.",
    "manual": false,
@@ -387,36 +183,6 @@
    "description": "Use when asked to merge, land or ship the current branch or worktree into main (\"merge it\", \"/merge\", \"get this on main\", \"merge and push\"), or when the agent terminal sends a merge request to this session.",
    "manual": false,
    "path": "~/.agents/skills/merge"
-  },
-  {
-   "name": "minimalist-ui",
-   "description": "Clean editorial-style interfaces. Warm monochrome palette, typographic contrast, flat bento grids, muted pastels. No gradients, no heavy shadows.",
-   "manual": false,
-   "path": "~/.agents/skills/minimalist-ui"
-  },
-  {
-   "name": "music-to-video",
-   "description": "Turn a music track (an audio file, a video to pull audio from, or a track generated from a mood brief) into a beat-synced video — lyric video, slideshow, or kinetic promo. The music drives all pacing; any user-supplied images/videos are cut onto the same beat grid, and a complete video needs zero assets. Narrated pieces → the input-matched workflow (see /hyperframes). Unclear → /hyperframes.",
-   "manual": false,
-   "path": "~/.agents/skills/music-to-video"
-  },
-  {
-   "name": "plannotator-annotate",
-   "description": "Open Plannotator's annotation UI for a markdown file, plain-text config file (.yaml, .json, .toml, .ini, .csv, .log, …), HTML file, URL, or folder and then respond to the returned annotations.",
-   "manual": false,
-   "path": "~/.agents/skills/plannotator-annotate"
-  },
-  {
-   "name": "plannotator-last",
-   "description": "Open Plannotator on the latest rendered assistant message and use the returned annotations to revise that message or continue.",
-   "manual": true,
-   "path": "~/.agents/skills/plannotator-last"
-  },
-  {
-   "name": "plannotator-review",
-   "description": "Open Plannotator's browser-based code review UI for the current worktree or a pull request URL, then act on the feedback that comes back.",
-   "manual": false,
-   "path": "~/.agents/skills/plannotator-review"
   },
   {
    "name": "ponytail",
@@ -453,12 +219,6 @@
    "description": "Quality review of a change: is the logic right, is it safe, does it hold under real load, is risky code tested, is it fast enough, and is every line needed. Reads the connected code, not only the diff. Each finding is explained in plain English. Use for \"review this\", \"code review\", \"review the last commit\", \"review my PR\", \"is this over-engineered\", /ponytail-review.",
    "manual": false,
    "path": "~/.agents/skills/ponytail-review"
-  },
-  {
-   "name": "redesign-existing-projects",
-   "description": "Upgrades existing websites and apps to premium quality. Audits current design, identifies generic AI patterns, and applies high-end design standards without breaking functionality. Works with any CSS framework or vanilla CSS.",
-   "manual": false,
-   "path": "~/.agents/skills/redesign-existing-projects"
   },
   {
    "name": "release",
@@ -503,12 +263,6 @@
    "path": "~/.agents/skills/skillfactory"
   },
   {
-   "name": "slideshow",
-   "description": "Author a HyperFrames slideshow — a presentation, pitch deck, or interactive deck with discrete slides, fragment reveals, branching, hotspot navigation, and built-in presenter mode with speaker notes; also converts an existing page into a deck. Output is a navigable deck, not a rendered MP4. If the user didn't explicitly ask for a slideshow, confirm before authoring. Unclear → /hyperframes.",
-   "manual": false,
-   "path": "~/.agents/skills/slideshow"
-  },
-  {
    "name": "spec-clarify",
    "description": "Finds the gaps in a feature spec (specs/NNN-slug/spec.md) and asks the owner at most 5 targeted questions, one at a time, each with a recommended answer, then writes every answer into the spec. Step 2 of the spec flow (spec-specify, spec-clarify, spec-tasks, spec-converge). Use when the owner types /spec-clarify, says \"clarify the spec\", \"what's unclear in this spec\", or before building from a spec that still has [NEEDS CLARIFICATION] markers.",
    "manual": false,
@@ -533,22 +287,10 @@
    "path": "~/.agents/skills/spec-tasks"
   },
   {
-   "name": "stageshow",
-   "description": "Build faux product UI that looks like a real product, as a still illustration or an animated demo with a cursor. Browser and app windows, dashboards, phones, notifications, terminals, bento grids and cursor walkthroughs, framed, masked and cropped the way a marketing page, feature card or docs hero needs them. Use whenever someone wants a fake or mocked UI, a product demo or walkthrough animation, a hero or feature-card illustration of an app, a product shot in the style of a polished marketing site, or an animated cursor doing things in an interface, even if they never say \"faux UI\". React and plain CSS.",
-   "manual": false,
-   "path": "~/.agents/skills/stageshow"
-  },
-  {
    "name": "state-machine",
    "description": "Renders every state of a component you choose on a throwaway page, with mock data and a switcher, so you can work on each state.",
    "manual": true,
    "path": "~/.agents/skills/state-machine"
-  },
-  {
-   "name": "stitch-design-taste",
-   "description": "Semantic Design System Skill for Google Stitch. Generates agent-friendly DESIGN.md files that enforce premium, anti-generic UI standards — strict typography, calibrated color, asymmetric layouts, perpetual micro-motion, and hardware-accelerated performance.",
-   "manual": false,
-   "path": "~/.agents/skills/stitch-design-taste"
   },
   {
    "name": "strawberry",
@@ -593,84 +335,6 @@
    "path": "~/.agents/skills/task-prd-creator"
   },
   {
-   "name": "threejs-animation",
-   "description": "Keyframe, skeletal and morph-target animation, procedural motion and clip blending, on WebGL or with WebGPU and TSL. Use when animating objects, playing glTF animations, posing bones, driving morph targets, or mixing and crossfading clips.",
-   "manual": false,
-   "path": "~/.agents/skills/threejs-animation"
-  },
-  {
-   "name": "threejs-asset-pipeline",
-   "description": "Shrinking glTF assets for three.js with gltf-transform: inspect, validate and optimize commands, Draco, meshopt and quantization, KTX2, WebP and AVIF textures, the loader setup each output needs, and gltfjsx for React. Use when compressing, optimizing or validating 3D models before loading them.",
-   "manual": false,
-   "path": "~/.agents/skills/threejs-asset-pipeline"
-  },
-  {
-   "name": "threejs-fundamentals",
-   "description": "Three.js scene setup: scenes and fog, cameras, the renderer and tone mapping, the animation loop, object hierarchies, transforms, core math and cleanup, on WebGL or with WebGPU and TSL. Use when creating a scene from scratch, configuring a camera or renderer, handling resize, or arranging objects.",
-   "manual": false,
-   "path": "~/.agents/skills/threejs-fundamentals"
-  },
-  {
-   "name": "threejs-geometry",
-   "description": "Creating and shaping three.js geometry: built-in shapes, 3D text, vertex buffers and attributes, merging, instancing, batching, point clouds and lines, on WebGL or with WebGPU and TSL. Use when building 3D shapes or text, custom vertex data, custom meshes, instanced meshes, or point clouds.",
-   "manual": false,
-   "path": "~/.agents/skills/threejs-geometry"
-  },
-  {
-   "name": "threejs-interaction",
-   "description": "Picking with raycasting, camera controls, transform gizmos, drag, hover and box selection for three.js, identical under WebGL and WebGPU. Use when handling mouse, touch or keyboard input, detecting clicks on 3D objects, adding camera controls, or making scene objects interactive.",
-   "manual": false,
-   "path": "~/.agents/skills/threejs-interaction"
-  },
-  {
-   "name": "threejs-lighting",
-   "description": "Light types and physical units, shadow maps, HDR environment lighting, light probes, and lighting performance, on WebGL or with WebGPU and TSL. Use when adding or tuning lights, fixing shadow acne, setting up image-based lighting, or dimming an environment map.",
-   "manual": false,
-   "path": "~/.agents/skills/threejs-lighting"
-  },
-  {
-   "name": "threejs-loaders",
-   "description": "Loading three.js assets: glTF with Draco, meshopt and KTX2 compression, other model formats, textures, HDR and EXR environments, progress, caching, cloning and disposal. Use when loading 3D models, textures or environment maps, or managing loading progress, on WebGL or with WebGPU and TSL.",
-   "manual": false,
-   "path": "~/.agents/skills/threejs-loaders"
-  },
-  {
-   "name": "threejs-materials",
-   "description": "Choosing and configuring three.js materials - unlit, diffuse, specular, PBR, toon, point and line materials - shared properties like blending and stencil, environment response, and the WebGPU node-material and TSL equivalents. Use when styling meshes or tuning material behavior.",
-   "manual": false,
-   "path": "~/.agents/skills/threejs-materials"
-  },
-  {
-   "name": "threejs-performance",
-   "description": "Measuring and optimizing three.js speed: render statistics, memory counters, fewer draw calls via merging, instancing, batching and LOD, fill rate, shadows, CPU work per frame, shader stalls and GPU compute for particles, WebGL or WebGPU with TSL. Use when a scene is slow, janks or exceeds memory.",
-   "manual": false,
-   "path": "~/.agents/skills/threejs-performance"
-  },
-  {
-   "name": "threejs-postprocessing",
-   "description": "Three.js post-processing: composer pass chains, built-in renderer effects, and the WebGPU/TSL node pipeline — bloom, depth of field, ambient occlusion, custom screen effects. Use when adding visual effects, color grading, blur, glow, or screen-space shaders, on WebGL or with WebGPU and TSL.",
-   "manual": false,
-   "path": "~/.agents/skills/threejs-postprocessing"
-  },
-  {
-   "name": "threejs-react-three-fiber",
-   "description": "Building three.js scenes from React with React Three Fiber and drei: renderer setup, the scene graph as JSX, frame-loop, state and loading hooks, pointer events, and adaptive performance, on WebGL or with WebGPU and TSL. Use when writing React components that render three.js.",
-   "manual": false,
-   "path": "~/.agents/skills/threejs-react-three-fiber"
-  },
-  {
-   "name": "threejs-shaders",
-   "description": "Custom GLSL vertex and fragment shaders: uniforms, varyings, shader chunks, extending built-in materials, instanced attributes, plus the same effects as node materials with TSL on WebGPU. Use when writing a shader, a custom material or effect, moving vertices in a shader, or porting GLSL to TSL.",
-   "manual": false,
-   "path": "~/.agents/skills/threejs-shaders"
-  },
-  {
-   "name": "threejs-textures",
-   "description": "Three.js textures: image loading, color spaces, UV channels and transforms, texture types from canvas to HDR and KTX2, render targets, texture memory. Use when working with images on materials, UV coordinates, cubemaps, render targets or texture optimization; on WebGL or with WebGPU and TSL.",
-   "manual": false,
-   "path": "~/.agents/skills/threejs-textures"
-  },
-  {
    "name": "turtleneck",
    "description": "A senior designer's second opinion on a screen or flow - where people will get stuck, what to fix first and what to keep - covering usability, layout that changes the task, copy, and accessibility basics (contrast, focus, keyboard, labels). Use for design critiques and pre-ship reviews of UI code, app URLs, Figma links or screenshots, and for requests like 'review index.html', 'review this page', 'feedback on this design', 'what would you change', 'is this ready to ship', 'can people actually use this', 'can people use this', 'UX review', 'heuristic evaluation', 'usability audit'. A bare file path or attachment alone is not a review request, and a full WCAG compliance audit needs a dedicated tool. Levels are lite, full (default) and ultra.",
    "manual": false,
@@ -699,12 +363,6 @@
    "description": "Apply plain, direct prose (Google Developer Documentation Style Guide) to any agent-authored text, such as briefs, project status, outreach drafts, reports, plans, docs and PR descriptions. Use whenever writing or editing prose meant for a human reader, not code. Do not use for commit messages or code comments (those follow their own conventions).",
    "manual": false,
    "path": "~/.agents/skills/writing-style"
-  },
-  {
-   "name": "youtube-shorts",
-   "description": "Upload a finished vertical video to the owner's YouTube channel as a Short through the official YouTube Data API (no Metricool or other paid tool) and schedule it at the next free US-time slot, then log it in the Video Pipeline Airtable base. Checks the file first (portrait, 40-90 s), sets English metadata, uploads as private with publishAt so YouTube releases it on time. Use when the owner says \"upload this short\", \"post this to YouTube\", \"schedule today's shorts\", \"queue these videos\", or types /youtube-shorts.",
-   "manual": false,
-   "path": "~/.agents/skills/youtube-shorts"
   },
   {
    "name": "zlibrary",
