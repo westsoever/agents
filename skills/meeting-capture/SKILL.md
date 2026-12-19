@@ -1,6 +1,6 @@
 ---
 name: meeting-capture
-description: "Turns the calendar events Lennert attended into meeting notes in the COS vault (04-Resources/Library/Meetings/), so 'who did I meet this week?' can be answered from the vault and the People notes instead of the calendar. Run it in ~/cos. Reads Google Calendar for a day or range (default yesterday), keeps only real meetings he accepted or organised, skips ones that already have a note, links participants to existing People cards by their email: field or an unambiguous name, and writes one note per meeting in the vault's meeting layout. Dry run by default: it lists what it would write and writes nothing until the owner says 'write'. Never creates People cards; on a linked card it only appends one dated line pointing to the meeting note. Never commits or pushes. Use when the owner says 'capture my meetings', 'meeting notes from the calendar', 'log yesterday's meetings', 'who did I meet this week, file it', or types /meeting-capture."
+description: "Turns the calendar events Lennert attended into meeting notes in the COS vault (04-Resources/Library/Meetings/), so 'who did I meet this week?' can be answered from the vault and the People notes instead of the calendar. Run it in ~/cos. Reads Google Calendar for a day or range (default yesterday), keeps only real meetings he accepted or organised, skips ones that already have a note, links participants to existing People cards by their email: field or an unambiguous name, and writes one note per meeting in the vault's meeting layout. Also checks Wispr Flow for the last 7 days: files personal Wispr meetings that have no note yet and gives every linked person a dated line on their card. Dry run by default: it lists what it would write and writes nothing until the owner says 'write'. Never creates People cards; on a linked card it only appends one dated line pointing to the meeting note. Never commits or pushes. Use when the owner says 'capture my meetings', 'meeting notes from the calendar', 'log yesterday's meetings', 'who did I meet this week, file it', or types /meeting-capture."
 ---
 
 # Meeting capture
@@ -19,6 +19,17 @@ Hard rules:
 ## 1. Get the events
 
 Load the tools with ToolSearch (`select:mcp__claude_ai_Google_Calendar__list_events,mcp__claude_ai_Google_Calendar__get_event`). Then call `list_events` with `startTime` and `endTime` as local times without an offset, `orderBy: startTime` and `pageSize: 250`. The range is the one the owner gave ("today", "this week", "since Monday", a date). If he gave none, use yesterday from 00:00 to 23:59. Follow `nextPageToken` until there are no more pages.
+
+## 1b. Wispr Flow, last 7 days (every run)
+
+Whatever range the owner gave, also read Wispr Flow for the last 7 days, so recorded meetings reach the People cards even when the calendar missed them. Load the tools with ToolSearch (`select:mcp__claude_ai_Wispr_Flow__search_meetings,mcp__claude_ai_Wispr_Flow__get_meeting,mcp__claude_ai_Wispr_Flow__get_meeting_participants_enriched`). Skip this step, and say so in the plan, when the connector is not loaded.
+
+Call `search_meetings` with `since` = 7 days ago at 00:00 local, paging with `next_cursor` until `has_more` is false. For each meeting Lennert recorded himself (not `shared`):
+1. **Has a note:** a note in `04-Resources/Library/Meetings/` with `wispr_id:` equal to the meeting id. Use that note in step 5b (cards that are already linked to it are skipped there).
+2. **No note, personal:** file it with `.claude/skills/wispr-file/SKILL.md` steps 2 to 6 (its layout, its rules on names and emails), then use the new note in step 5b. A calendar candidate that overlaps it in time is then skipped by step 3.
+3. **No note, TechBBQ** (the signs in `wispr-file`'s hard rules): don't file it in cos. Still give each linked card its dated line in step 5b, pointing to the Wispr share link instead of a note: `- YYYY-MM-DD: meeting "<title>" (Wispr Flow, TechBBQ: <share_link>)`.
+
+Link participants with step 4, using names from `get_meeting_participants_enriched` (names only: never copy emails or phone numbers from Wispr into the vault).
 
 ## 2. Keep only attended meetings
 
@@ -105,7 +116,7 @@ Rules for the layout (from `CLAUDE.md` and `05-Knowledge/cos-schema.md`):
 
 ## 5b. The dated line on each linked card
 
-Gives every linked person a timeline entry, so "when did I last meet X?" is answered from the card. For each `"[[Card Name]]"` in a new note's `participants`:
+Gives every linked person a timeline entry, so "when did I last meet X?" is answered from the card. For each `"[[Card Name]]"` in the `participants` of a new note, and of every Wispr meeting from step 1b:
 - Under `## Notes & dated interactions` of `05-Knowledge/People/<Card Name>.md`, append `- YYYY-MM-DD: meeting "<event title>" → [[<note file name without .md>]]` as the last bullet of that section. If the section is missing, add it right before `## Sources` (or at the end of the card).
 - Skip the card if a line linking that note is already there.
 - Set the card's `updated:` to today (`contact-card-rulebook.md`: update it on every edit). Change nothing else; never rewrite `## For future Claude`.
@@ -126,6 +137,8 @@ Would write (N):
 2. 2026-11-23 <file title>.md [techbbq]: ...
 
 Skipped (N): <title> (<date>): <reason>, ...
+
+Wispr Flow, last 7 days (N): <title> (<date>): has a note | would file | TechBBQ, card lines only
 
 Map: adds N links to the Meetings line in 07-Maps/Areas and Resources.md
 Cards: appends a dated line to [[Card]], [[Card]]
