@@ -1,6 +1,6 @@
 ---
 name: meeting-capture
-description: "Turns the calendar events Lennert attended into meeting notes in the COS vault (04-Resources/Library/Meetings/), so 'who did I meet this week?' can be answered from the vault and the People notes instead of the calendar. Run it in ~/cos. Reads Google Calendar for a day or range (default yesterday), keeps only real meetings he accepted or organised, skips ones that already have a note, links participants to existing People cards by their email: field or an unambiguous name, and writes one note per meeting in the vault's meeting layout. Dry run by default: it lists what it would write and writes nothing until the owner says 'write'. Never creates or edits People cards, never commits or pushes. Use when the owner says 'capture my meetings', 'meeting notes from the calendar', 'log yesterday's meetings', 'who did I meet this week, file it', or types /meeting-capture."
+description: "Turns the calendar events Lennert attended into meeting notes in the COS vault (04-Resources/Library/Meetings/), so 'who did I meet this week?' can be answered from the vault and the People notes instead of the calendar. Run it in ~/cos. Reads Google Calendar for a day or range (default yesterday), keeps only real meetings he accepted or organised, skips ones that already have a note, links participants to existing People cards by their email: field or an unambiguous name, and writes one note per meeting in the vault's meeting layout. Dry run by default: it lists what it would write and writes nothing until the owner says 'write'. Never creates People cards; on a linked card it only appends one dated line pointing to the meeting note. Never commits or pushes. Use when the owner says 'capture my meetings', 'meeting notes from the calendar', 'log yesterday's meetings', 'who did I meet this week, file it', or types /meeting-capture."
 ---
 
 # Meeting capture
@@ -10,7 +10,7 @@ Turns attended calendar events into `type: meeting` notes in `04-Resources/Libra
 Hard rules:
 - **Dry run unless the owner said "write".** A dry run reads the calendar and the vault and changes nothing. "Write" applies only to the list just shown.
 - **Content comes only from the calendar event:** title, time, attendees, description or agenda. Don't invent what was said or decided. If there is no recording note, the note says so.
-- **Never create or edit a People card or an org note.** Link to a card only when the match is certain (step 4). Otherwise write the name or address as plain text.
+- **Never create a People card, and never edit an org note.** Link to a card only when the match is certain (step 4). Otherwise write the name or address as plain text. The one edit allowed on a linked card is the dated line in step 5b (owner's decision 2026-12-19): nothing else on the card changes.
 - **Never overwrite a note.** If the file name exists, the meeting already has a note: skip it.
 - **Read only Lennert's own calendars:** the primary calendar, plus his personal calendar once he has connected it. `list_calendars` also returns colleagues' calendars. Never read those.
 - **TechBBQ meetings are captured too** (owner's decision 2026-11-27), marked `workspace: techbbq` so they can move to `~/bbq/bbqos` later. This departs from `CRITICAL_FACTS.md` and `SOUL.md` ("cos is personal"); don't edit those files.
@@ -53,7 +53,7 @@ If one of these matches, skip the candidate with the reason "has a note: [[<note
 
 For each remaining attendee, in this order:
 1. **Email:** read `email:` from every card in `05-Knowledge/People/` (never `08-Archive/`). The key can be a scalar (`email: a@b.dk`), an inline list (`email: [a@b.dk]`) or a block list. Compare addresses case-insensitively. One card matches: link it. Several cards match: plain text, and flag it.
-2. **Name:** only if the attendee has a `displayName`. Run `~/.polychef/cos-lookup/cos-lookup find "<displayName>"`. If exactly one `[person]` result under `05-Knowledge/People/` has that full name as its title or an alias in `Also appears as:`, link it. If the top result has a different name, or more than one card fits, use plain text. Don't derive a name from the email address (`abc@`, `firstname.x123@`): such matches are guesses.
+2. **Name:** only if the attendee has a `displayName`. Run `~/.polychef/cos-lookup/cos-lookup find "<displayName>"`. That script lives only on the Linux box (polychef); where it is missing (the Macs), use `grep -il -e '^# <displayName>$' -e 'Also appears as:.*<displayName>' 05-Knowledge/People/*.md` instead, with the same rule. If exactly one `[person]` result under `05-Knowledge/People/` has that full name as its title or an alias in `Also appears as:`, link it. If the top result has a different name, or more than one card fits, use plain text. Don't derive a name from the email address (`abc@`, `firstname.x123@`): such matches are guesses.
 3. **Otherwise** write the `displayName`, or else the address, as plain text. In the dry run only, you may add "possible card (unverified): [[X]]" when a card's first name or `Also appears as:` alias resembles the address, so the owner can add `email:` to that card. It is a hint, never a link, and never goes in the note.
 
 Lennert himself is always the plain `Lennert`, first in the list. He has no card.
@@ -103,6 +103,16 @@ Rules for the layout (from `CLAUDE.md` and `05-Knowledge/cos-schema.md`):
 
 **The Map.** The vault's rule is that Maps link to their notes. In `07-Maps/Areas and Resources.md`, add each new note to the line that starts `- Meetings (in \`Library/Meetings/\`)` as `, [[<file name without .md>]]`. Show this edit in the plan too.
 
+## 5b. The dated line on each linked card
+
+Gives every linked person a timeline entry, so "when did I last meet X?" is answered from the card. For each `"[[Card Name]]"` in a new note's `participants`:
+- Under `## Notes & dated interactions` of `05-Knowledge/People/<Card Name>.md`, append `- YYYY-MM-DD: meeting "<event title>" → [[<note file name without .md>]]` as the last bullet of that section. If the section is missing, add it right before `## Sources` (or at the end of the card).
+- Skip the card if a line linking that note is already there.
+- Set the card's `updated:` to today (`contact-card-rulebook.md`: update it on every edit). Change nothing else; never rewrite `## For future Claude`.
+- Never touch cards under `08-Archive/`.
+
+Show these edits in the plan.
+
 ## 6. The plan (dry run) and the write
 
 Always show the plan first:
@@ -118,8 +128,9 @@ Would write (N):
 Skipped (N): <title> (<date>): <reason>, ...
 
 Map: adds N links to the Meetings line in 07-Maps/Areas and Resources.md
+Cards: appends a dated line to [[Card]], [[Card]]
 ```
 
 Give participants only, never the agenda text, in the plan.
 
-If the owner said "write", or says it now, write the notes in "Would write", then make the Map edit. Then run `git status --short` and list the new files. Don't stage, commit or push them.
+If the owner said "write", or says it now, write the notes in "Would write", then make the Map edit and the card lines (step 5b). Then run `git status --short` and list the new files. Don't stage, commit or push them.
