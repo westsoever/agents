@@ -20,7 +20,7 @@ Don't copy priorities into this file; read them fresh each run (they change):
 | 4 | Does it directly move a bet named in SOUL.md **and** name a concrete action with a visible end? | **task**, P2 if it moves the main bet (Twinton today), else P3 |
 | 7 | Is it something to read, watch, try or learn from (a tool, repo, post, book, video), with no deadline and no named project need? It doesn't apply when the item asks to build or change something ("add X to Y", "set up", "fix"): those go on to Q8 and Q9. | **library**: file the page as a Library note with `status: to-read` and the tag `someday`; no task |
 | 8 | Is it too vague to act on: no verb and object that could be finished, or a bare title with no text? | **archive** as `unclear` (listed in the report so Lennert can re-capture it) |
-| 9 | Anything else | **library**: a Library note with a one-line takeaway; no task (a capture's task is dropped) |
+| 9 | Anything else | **library**: a Library note with a one-line takeaway; no task (a capture's task is dropped). A manual item (name starts with `manu:` or contains manual/manually) is never dropped here: it stays a **task** with no `Prio` |
 
 Q5 (an active project) and Q6 (TechBBQ work) were removed on 2026-12-19: Q4 covers both, and no other project folder counts. No question makes a P4 task any more. The Hotlist size cap (`~/cos/AGENTS.md`, "Hotlist size cap") decides whether a `task` without a due date may stay; the main session applies it after the reader (`SKILL.md` step 4a), not the reader.
 
