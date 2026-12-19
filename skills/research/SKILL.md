@@ -1,11 +1,11 @@
 ---
 name: research
-description: Researches a question properly. Before searching, it sharpens the question (type, scope, population or context, what counts as an answer, feasibility), using Megan Peters' method for developing good research questions (Nature Human Behaviour, 2025). Then it reads widely and closely with primary sources, and writes an answer-first result with linked evidence and open questions. In the COS vault it files the result as a research note in 04-Resources/Library/Research/. Use when the user says "research this", "look into", "find out whether", "what does the evidence say about", "dig into", "is it true that", or types /research.
+description: Researches a question properly. Before searching, it sharpens the question (type, scope, population or context, what counts as an answer, feasibility), using Megan Peters' method for developing good research questions (Nature Human Behaviour, 2025). Then it reads widely and closely with primary sources, and writes an answer-first result with linked evidence and open questions, which it rereads as a critical referee before filing. In the COS vault it files the result as a research note in 04-Resources/Library/Research/. Use when the user says "research this", "look into", "find out whether", "what does the evidence say about", "dig into", "is it true that", or types /research.
 ---
 
 # Research
 
-Turns a loose question into a sharp one, answers it from sources, and says how sure the answer is. The method comes from Peters, M. A. K. (2025). How to develop good research questions. *Nature Human Behaviour* 9, 1759-1761. https://doi.org/10.1038/s41562-025-02292-5. Her four phases map onto steps 1 to 4 below, and her four traps are the checks in step 5.
+Turns a loose question into a sharp one, answers it from sources, and says how sure the answer is. The method comes from Peters, M. A. K. (2025). How to develop good research questions. *Nature Human Behaviour* 9, 1759-1761. https://doi.org/10.1038/s41562-025-02292-5. Her four phases map onto steps 1 to 4 below, and her four traps are the checks in step 5. Step 7 and the "self-contained" rule in step 6 come from Zhang, W. (2014). Ten simple rules for writing research papers. *PLOS Computational Biology* 10(1), e1003453. https://doi.org/10.1371/journal.pcbi.1003453 (rules 5, 8 and 9).
 
 Hard rules:
 - **Evidence is what anyone could find on the web.** The owner's own files, local repos, drive or private accounts are not evidence. If you notice something there (a broken link, an internal gap), tell the owner in chat as an action item and keep it out of the result. Existing vault notes may be linked under `Related:`, not cited as findings.
@@ -77,9 +77,20 @@ Use this structure, in plain direct prose (see the `writing-style` skill):
 1. <full citation with link>
 ```
 
+Make it self-contained (Zhang rule 5): a reader who missed this session understands it without asking. Interpret each piece of evidence (what it means for the answer) instead of only restating it, define terms the reader may not know, and keep the details someone would need to check it: search terms, versions, dates.
+
 Outside the vault, print it in chat. Keep it as long as the question needs and no longer.
 
-## 7. File it (only in the COS vault)
+## 7. Judge the draft (Zhang rules 8 and 9)
+
+Before filing or reporting, reread the draft as a critical referee would, not as its author:
+- Does each claim say exactly as much as its source supports, no more and no less? Fix overstated and understated claims, and the confidence level with them.
+- Cut any section or source that does not help answer the sharpened question.
+- Write down the two or three questions a sceptical reader would ask first. Answer each in the result, or add it to `Open questions`.
+
+When the result will be shared or acted on, test it on one reader first: give a fresh subagent only the draft and ask what is unclear and what it would challenge. Fix what it finds.
+
+## 8. File it (only in the COS vault)
 
 If the current directory has `04-Resources/Library/Research/`, also save the result as `04-Resources/Library/Research/<Title>.md`. Pick a descriptive title (topic plus what it answers). Check the name is free first; if it is taken, add a qualifier rather than overwrite.
 
@@ -106,7 +117,7 @@ Map: [[Areas and Resources]]
 
 The `# Title` goes on the line directly after the closing `---`, then the `Map:` line, then the body from step 6. Fill `authors`, `year`, `venue`, `url` and `doi` only when the note centres on one paper; otherwise leave them empty. Add a `Related:` line with `[[wikilinks]]` to vault notes from step 2, and a `Task:` line if a backlog task asked for this research. Do not commit unless asked.
 
-## 8. Report
+## 9. Report
 
 In chat: the answer-first bullets, the note path (if filed), and the open questions. Say which sources you could not open.
 
@@ -133,6 +144,9 @@ Then:
    big the effect was, and the main limitation.
 5. If my question turns out to be wrong or already answered, say so and
    answer the better question.
+6. Before you answer, reread your draft as a critical referee: no claim
+   stronger or weaker than its source, and answer the first questions a
+   sceptic would ask.
 
 Output: answer first (with confidence: high/medium/low), then the evidence
 with links, then alternative explanations, then open questions.

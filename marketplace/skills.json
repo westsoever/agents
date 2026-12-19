@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-18 16:46",
+ "generated": "2026-12-19 09:31",
  "source": "~/.agents/skills",
- "count": 94,
+ "count": 97,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
  "skills": [
   {
@@ -426,7 +426,7 @@
   },
   {
    "name": "research",
-   "description": "Researches a question properly. Before searching, it sharpens the question (type, scope, population or context, what counts as an answer, feasibility), using Megan Peters' method for developing good research questions (Nature Human Behaviour, 2025). Then it reads widely and closely with primary sources, and writes an answer-first result with linked evidence and open questions. In the COS vault it files the result as a research note in 04-Resources/Library/Research/. Use when the user says \"research this\", \"look into\", \"find out whether\", \"what does the evidence say about\", \"dig into\", \"is it true that\", or types /research.",
+   "description": "Researches a question properly. Before searching, it sharpens the question (type, scope, population or context, what counts as an answer, feasibility), using Megan Peters' method for developing good research questions (Nature Human Behaviour, 2025). Then it reads widely and closely with primary sources, and writes an answer-first result with linked evidence and open questions, which it rereads as a critical referee before filing. In the COS vault it files the result as a research note in 04-Resources/Library/Research/. Use when the user says \"research this\", \"look into\", \"find out whether\", \"what does the evidence say about\", \"dig into\", \"is it true that\", or types /research.",
    "manual": false,
    "path": "~/.agents/skills/research"
   },
@@ -543,6 +543,24 @@
    "description": "Use this skill when users request new features, enhancements, bug fixes, or any work that needs planning. Creates structured task files and PRDs (Product Requirements Documents) before implementation. Activates for \"I want to add X\", \"implement Y\", \"create a task for Z\", \"plan this feature\", or any feature request.",
    "manual": false,
    "path": "~/.agents/skills/task-prd-creator"
+  },
+  {
+   "name": "turtleneck",
+   "description": "A senior designer's second opinion on a screen or flow - where people will get stuck, what to fix first and what to keep - covering usability, layout that changes the task, copy, and accessibility basics (contrast, focus, keyboard, labels). Use for design critiques and pre-ship reviews of UI code, app URLs, Figma links or screenshots, and for requests like 'review index.html', 'review this page', 'feedback on this design', 'what would you change', 'is this ready to ship', 'can people actually use this', 'can people use this', 'UX review', 'heuristic evaluation', 'usability audit'. A bare file path or attachment alone is not a review request, and a full WCAG compliance audit needs a dedicated tool. Levels are lite, full (default) and ultra.",
+   "manual": false,
+   "path": "~/.agents/skills/turtleneck"
+  },
+  {
+   "name": "turtleneck-deslop",
+   "description": "Audit a UI for AI-slop design patterns (generic gradients, card grids, template copy, decoration with no job) - decide what has no purpose and should go, and what should be made specific to the product. Reviews and proposes cuts; it does not restyle or build pages until asked. Use for 'deslop', 'looks AI-made', 'looks generic', 'looks like every other AI app', 'make it less templated', /turtleneck-deslop. Levels are lite, full (default) and ultra.",
+   "manual": false,
+   "path": "~/.agents/skills/turtleneck-deslop"
+  },
+  {
+   "name": "turtleneck-ui",
+   "description": "Check whether a UI is built well - spacing, alignment, hierarchy, type, component consistency, states, and how text wraps and overflows at phone and desktop widths - and give measured, exact fixes. Reviews first and changes nothing until asked. Use for 'check the spacing', 'is this aligned', 'something looks off', 'why does this look off', 'pixel check', 'polish check', 'craft review', /turtleneck-ui. For whether people can finish the task, or for contrast, focus and keyboard access, use turtleneck. Levels are lite, full (default) and ultra.",
+   "manual": false,
+   "path": "~/.agents/skills/turtleneck-ui"
   },
   {
    "name": "twinton",
