@@ -25,8 +25,8 @@ Sometimes Claude Code does part of the work itself, for example editing its GenT
 1. Read `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/44d5be7c-4346-42b7-b793-09093aea8fa5/COMPANION.md` (its standing rules) and the `description` and `systemPrompt` in `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/44d5be7c-4346-42b7-b793-09093aea8fa5/companion.json`.
 2. Read and follow the companion's own skill files below. These are the files Strawberry runs. Same-named skills in `~/.agents/skills` (such as `cold`, `research` and `humanizer`) are different versions, so don't use those for this companion's work.
 - `cold`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/44d5be7c-4346-42b7-b793-09093aea8fa5/skills/cold/SKILL.md`
-- `techbbq-lsdt-prospecting`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/44d5be7c-4346-42b7-b793-09093aea8fa5/skills/techbbq-lsdt-prospecting/SKILL.md`
 - `linkedin-browser`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/44d5be7c-4346-42b7-b793-09093aea8fa5/skills/linkedin-browser/SKILL.md`
+- `techbbq-lsdt-prospecting`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/44d5be7c-4346-42b7-b793-09093aea8fa5/skills/techbbq-lsdt-prospecting/SKILL.md`
 3. GenTabs: `TechBBQ Revenue OS` (folder `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/44d5be7c-4346-42b7-b793-09093aea8fa5/gentabs/`; pass the full absolute folder path as `genTab` to `strawberry.agentDb`; the bare name is refused).
 
 To change how this companion works, edit its files in Strawberry, never a copy here, so the browser and the CLI keep running the same instructions.

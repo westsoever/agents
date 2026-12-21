@@ -26,10 +26,17 @@ Sometimes Claude Code does part of the work itself, for example editing its GenT
 2. Read and follow the companion's own skill files below. These are the files Strawberry runs. Same-named skills in `~/.agents/skills` (such as `cold`, `research` and `humanizer`) are different versions, so don't use those for this companion's work.
 - `cold`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/10691142-1230-4e1b-8e61-ab6e22da598a/skills/cold/SKILL.md`
 - `humanizer`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/10691142-1230-4e1b-8e61-ab6e22da598a/skills/humanizer/SKILL.md`
-- `research`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/10691142-1230-4e1b-8e61-ab6e22da598a/skills/research/SKILL.md`
-- `twinton-sales-agent`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/10691142-1230-4e1b-8e61-ab6e22da598a/skills/twinton-sales-agent/SKILL.md`
 - `linkedin-browser`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/10691142-1230-4e1b-8e61-ab6e22da598a/skills/linkedin-browser/SKILL.md`
-3. GenTabs: `revenue-os` (folder `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/10691142-1230-4e1b-8e61-ab6e22da598a/gentabs/`; pass the full absolute folder path as `genTab` to `strawberry.agentDb`; the bare name is refused).
+- `ponytail` (Strawberry built-in, no local file)
+- `ponytail-audit` (Strawberry built-in, no local file)
+- `ponytail-debt` (Strawberry built-in, no local file)
+- `ponytail-gain` (Strawberry built-in, no local file)
+- `ponytail-help` (Strawberry built-in, no local file)
+- `ponytail-review` (Strawberry built-in, no local file)
+- `research`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/10691142-1230-4e1b-8e61-ab6e22da598a/skills/research/SKILL.md`
+- `twinton-ops`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/10691142-1230-4e1b-8e61-ab6e22da598a/skills/twinton-ops/SKILL.md`
+- `twinton-sales-agent`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/10691142-1230-4e1b-8e61-ab6e22da598a/skills/twinton-sales-agent/SKILL.md`
+3. GenTabs: `connectors`, `revenue-os`, `twinton-ops` (folder `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/10691142-1230-4e1b-8e61-ab6e22da598a/gentabs/`; pass the full absolute folder path as `genTab` to `strawberry.agentDb`; the bare name is refused).
 
 To change how this companion works, edit its files in Strawberry, never a copy here, so the browser and the CLI keep running the same instructions.
 

@@ -25,9 +25,9 @@ Sometimes Claude Code does part of the work itself, for example editing its GenT
 1. Read `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/448d22b0-d641-4bae-8dbe-7ed1381c4186/COMPANION.md` (its standing rules) and the `description` and `systemPrompt` in `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/448d22b0-d641-4bae-8dbe-7ed1381c4186/companion.json`.
 2. Read and follow the companion's own skill files below. These are the files Strawberry runs. Same-named skills in `~/.agents/skills` (such as `cold`, `research` and `humanizer`) are different versions, so don't use those for this companion's work.
 - `humanizer`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/448d22b0-d641-4bae-8dbe-7ed1381c4186/skills/humanizer/SKILL.md`
+- `linkedin-browser`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/448d22b0-d641-4bae-8dbe-7ed1381c4186/skills/linkedin-browser/SKILL.md`
 - `linkedin-monthly-batch`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/448d22b0-d641-4bae-8dbe-7ed1381c4186/skills/linkedin-monthly-batch/SKILL.md`
 - `linkedin-voice`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/448d22b0-d641-4bae-8dbe-7ed1381c4186/skills/linkedin-voice/SKILL.md`
-- `linkedin-browser`: `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/448d22b0-d641-4bae-8dbe-7ed1381c4186/skills/linkedin-browser/SKILL.md`
 3. GenTabs: `GrowthOS` (folder `~/Library/Application Support/strawberry/Synced/1/profile-211850542/companions/448d22b0-d641-4bae-8dbe-7ed1381c4186/gentabs/`; pass the full absolute folder path as `genTab` to `strawberry.agentDb`; the bare name is refused).
 
 To change how this companion works, edit its files in Strawberry, never a copy here, so the browser and the CLI keep running the same instructions.
