@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-21 23:09",
+ "generated": "2026-12-21 23:17",
  "source": "~/.agents/skills",
- "count": 55,
+ "count": 56,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
  "skills": [
   {
@@ -213,6 +213,12 @@
    "description": "Turns research into a typeset PDF report (LaTeX, built with xelatex) in the house style of the Giving in Denmark and Tamari copycat-protection reports - draft label, open-questions box, answer first, numbered evidence sections, clickable [S1] citations, linked source list, optional project logo top right. Input is either the research in the current chat or a folder (or note) the owner points at. The research note is the only source of content; the template sets the form only. Use when the owner types /research-report, or asks to \"make a report/PDF of this research\", \"turn this into a report like the Giving in Denmark one\", \"compile the research into a .tex/.pdf\".",
    "manual": false,
    "path": "~/.agents/skills/research-report"
+  },
+  {
+   "name": "reverse-engineer-anything",
+   "description": "Reverse engineer native, JVM, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web applications from a live instance or a capture, and of Linux desktop apps with a task from a request. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA for ordinary source-repository architecture analysis.",
+   "manual": false,
+   "path": "~/.agents/skills/reverse-engineer-anything"
   },
   {
    "name": "session-search",
