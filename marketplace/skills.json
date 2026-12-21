@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-19 18:01",
+ "generated": "2026-12-21 22:35",
  "source": "~/.agents/skills",
- "count": 53,
+ "count": 55,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
  "skills": [
   {
@@ -99,6 +99,12 @@
    "description": "Send a task to the \"GECKO\" Strawberry companion. Sales companion for TechBBQ that finds, researches, and helps close exhibitors and sponsors for the Life Science & Deeptech summit at TechBBQ 2027. Use when the owner types /gecko or names GECKO as the one to do the work.",
    "manual": false,
    "path": "~/.agents/skills/gecko"
+  },
+  {
+   "name": "goal-loop",
+   "description": "Keep working until a stated goal is verifiably met, instead of stopping after one step. The portable version of Claude Code's built-in /goal, for Raycast Agents and other tools that lack it. Use when the user types /goal-loop, or says \"work until X\", \"keep going until X is done\", \"don't stop until X\" or \"set a goal\".",
+   "manual": false,
+   "path": "~/.agents/skills/goal-loop"
   },
   {
    "name": "grill-me",
@@ -321,6 +327,12 @@
    "description": "Apply plain, direct prose (Google Developer Documentation Style Guide) to any agent-authored text, such as briefs, project status, outreach drafts, reports, plans, docs and PR descriptions. Use whenever writing or editing prose meant for a human reader, not code. Do not use for commit messages or code comments (those follow their own conventions).",
    "manual": false,
    "path": "~/.agents/skills/writing-style"
+  },
+  {
+   "name": "youtube-shorts",
+   "description": "Upload a finished vertical video to the owner's YouTube channel as a Short through the official YouTube Data API (no Metricool or other paid tool) and schedule it at the next free US-time slot, then log it in the Video Pipeline Airtable base. Checks the file first (portrait, 40-90 s), sets English metadata, uploads as private with publishAt so YouTube releases it on time. Use when the owner says \"upload this short\", \"post this to YouTube\", \"schedule today's shorts\", \"queue these videos\", or types /youtube-shorts.",
+   "manual": false,
+   "path": "~/.agents/skills/youtube-shorts"
   }
  ]
 }
