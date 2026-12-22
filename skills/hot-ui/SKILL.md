@@ -13,7 +13,7 @@ First pick where the result belongs:
 |---|---|
 | A space on misobbq.vercel.app (`miso-workspace`) | Follow [references/misobbq.md](references/misobbq.md) instead of the steps below. Those spaces have their own copies of the components, and a push there is a release. |
 | A project that has a `hot.config.json` | The steps below, in that project |
-| A new or other project | `bun hot copy <folder>` from `~/git/westsoever/hot-ui`, then the steps below in that folder |
+| A new or other project, or a new design system for an app | `bun hot copy <folder>` from `~/git/westsoever/hot-ui`, then the steps below in that folder. To start from an earlier project's design, add its name: `bun hot copy <folder> <project>` |
 | Nowhere in particular | The steps below in `~/git/westsoever/hot-ui`, result in `screens/` |
 
 ## Steps
@@ -26,6 +26,16 @@ First pick where the result belongs:
 6. Report which blueprint and components you used, what you composed yourself, the check result and whether you saw it running.
 
 `bun hot build "<what>" [Name]` does steps 2 to 4 with a separate Claude run. Use it when the user wants one command, or several variants.
+
+## Every project adds to the library
+
+The owner wants each design to grow the library. A project made with `hot copy` does this itself: when its check passes, its components, screens and colours land in `~/git/westsoever/hot-ui/collection/<project>/`. So:
+
+- Always start a new design with `hot copy`, never by copying folders by hand, or it won't be collected.
+- When the check passes, read its `Collected in …` line. If it says `Not collected`, fix the reason. `bun hot collect` runs it again.
+- Then commit it in the hub: `git -C ~/git/westsoever/hot-ui add collection/<project>` and commit that path only. If the hub's own check blocks the commit, leave the files and tell the owner.
+- Before building something, look at "From other projects" in the brief. `bun hot take <project> <Name>` brings a part over.
+- Spaces on misobbq.vercel.app aren't collected.
 
 ## Hard rules
 
