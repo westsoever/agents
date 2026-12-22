@@ -1,16 +1,11 @@
----
-name: miso-ui
-description: "Build or change a screen on misobbq.vercel.app (the TechBBQ miso/Tamari workspace) so it looks and behaves like the rest, by reusing the components and patterns already in the miso-workspace repo. Finds the right component, copies it into the space with what it needs, gives the page, list, drawer, KPI tile and widget patterns to follow, and checks a space for drift and design-rule breaks. Use when the user says 'build a view', 'add a tab', 'make a widget', 'new space', 'dashboard for miso', 'make it consistent', 'reuse my components', 'which component do I use', 'does this match the other spaces', or types /miso-ui."
----
-
-# miso-ui
+# Working inside a misobbq.vercel.app space
 
 Every screen on misobbq.vercel.app is assembled from pieces that already exist. Your job is to find them, reuse them, and write new UI only for what is left.
 
 Hard rules:
-- `AGENTS.md` and `docs/space-design.md` in the repo win over this skill. Read `docs/space-design.md` before writing UI.
+- `AGENTS.md` and `docs/space-design.md` in the repo win over this page. Read `docs/space-design.md` before writing UI.
 - Never edit a copied component in one space to get a different look: pass `className` or a variant at the call site. A real change to a component goes to every copy in the same commit.
-- Never invent a second version of a pattern in [references/patterns.md](references/patterns.md).
+- Never invent a second version of a pattern in [references/patterns.md](patterns.md).
 - A push to `main` is a release to the live app. Follow the push rules in `AGENTS.md`.
 - Don't bring Tamari's `kit.tsx` (its starter templates' kit) into these spaces. Its Button, Badge and Page look different; here "the kit" means `.miso/ui/`.
 - Registry code is under the Elastic License 2.0 (another author). Use it in TechBBQ's spaces, not in the Tamari repos.
@@ -32,7 +27,7 @@ A space can't import from another space or from the shell, which is why componen
 
 ## 1. Look before you build
 
-Run from the repo root (the script is in this skill's folder):
+Run from the repo root (`<skill>` is this skill's folder):
 
 ```bash
 git fetch && git status -sb        # behind origin/main? You would copy old components
@@ -40,7 +35,7 @@ python3 <skill>/scripts/kit.py list
 python3 <skill>/scripts/kit.py list <space>     # what this space has and lacks
 ```
 
-Then open the closest existing screen in [references/patterns.md](references/patterns.md) and read its code. Say in one line which screen you are following and which pieces you reuse.
+Then open the closest existing screen in [references/patterns.md](patterns.md) and read its code. Say in one line which screen you are following and which pieces you reuse.
 
 ## 2. Bring in the pieces
 
@@ -52,7 +47,7 @@ It copies the version the spaces use, or the registry's when no space has it yet
 
 ## 3. Assemble
 
-- Take the page shape, states and wording from [references/patterns.md](references/patterns.md).
+- Take the page shape, states and wording from [references/patterns.md](patterns.md).
 - Use a component before an HTML element: `Button`, `Input`, `Select`, `Table`, not `<button>`, `<input>`, `<select>`, `<table>`. A bare `<button>` is right only when a whole row, tile or calendar cell is the click target; give it `focus-visible:ring-2 focus-visible:ring-ring`.
 - A trigger takes the button through `render`: `<DialogTrigger render={<Button variant="outline" />}>Open</DialogTrigger>`. Never nest a button inside a trigger. If `render` swaps a button for something else, add `nativeButton={false}`.
 - `className` on a component is for layout. For colour, size or weight use its variants.

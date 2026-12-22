@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22 01:37",
+ "generated": "2026-12-22 02:01",
  "source": "~/.agents/skills",
  "count": 57,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
@@ -113,6 +113,12 @@
    "path": "~/.agents/skills/grill-me"
   },
   {
+   "name": "hot-ui",
+   "description": "Build any UI (a card, object, widget, dashboard, form, screen or whole website) from the owner's hot-ui component library, so it is made of existing components and stays within 3% of their original design. Also covers screens on misobbq.vercel.app (the TechBBQ miso/Tamari workspace) and copying the library into a new project. Use when the user says 'build a card', 'make a landing page', 'build a view', 'make a widget', 'dashboard', 'use my components', 'make it consistent', 'which component do I use', 'start a project with my UI library', or types /hot-ui.",
+   "manual": false,
+   "path": "~/.agents/skills/hot-ui"
+  },
+  {
    "name": "humanizer",
    "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims, sales language, stock AI words, bold labels, or filler.",
    "manual": false,
@@ -159,12 +165,6 @@
    "description": "Use when asked to merge, land or ship the current branch or worktree into main (\"merge it\", \"/merge\", \"get this on main\", \"merge and push\"), or when the agent terminal sends a merge request to this session.",
    "manual": false,
    "path": "~/.agents/skills/merge"
-  },
-  {
-   "name": "miso-ui",
-   "description": "Build or change a screen on misobbq.vercel.app (the TechBBQ miso/Tamari workspace) so it looks and behaves like the rest, by reusing the components and patterns already in the miso-workspace repo. Finds the right component, copies it into the space with what it needs, gives the page, list, drawer, KPI tile and widget patterns to follow, and checks a space for drift and design-rule breaks. Use when the user says 'build a view', 'add a tab', 'make a widget', 'new space', 'dashboard for miso', 'make it consistent', 'reuse my components', 'which component do I use', 'does this match the other spaces', or types /miso-ui.",
-   "manual": false,
-   "path": "~/.agents/skills/miso-ui"
   },
   {
    "name": "ponytail",
