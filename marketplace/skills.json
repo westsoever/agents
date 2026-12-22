@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-22 00:54",
+ "generated": "2026-12-22 01:35",
  "source": "~/.agents/skills",
- "count": 56,
+ "count": 57,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
  "skills": [
   {
@@ -159,6 +159,12 @@
    "description": "Use when asked to merge, land or ship the current branch or worktree into main (\"merge it\", \"/merge\", \"get this on main\", \"merge and push\"), or when the agent terminal sends a merge request to this session.",
    "manual": false,
    "path": "~/.agents/skills/merge"
+  },
+  {
+   "name": "miso-ui",
+   "description": "Build or change a screen on misobbq.vercel.app (the TechBBQ miso/Tamari workspace) so it looks and behaves like the rest, by reusing the components and patterns already in the miso-workspace repo. Finds the right component, copies it into the space with what it needs, gives the page, list, drawer, KPI tile and widget patterns to follow, and checks a space for drift and design-rule breaks. Use when the user says 'build a view', 'add a tab', 'make a widget', 'new space', 'dashboard for miso', 'make it consistent', 'reuse my components', 'which component do I use', 'does this match the other spaces', or types /miso-ui.",
+   "manual": false,
+   "path": "~/.agents/skills/miso-ui"
   },
   {
    "name": "ponytail",
