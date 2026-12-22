@@ -123,7 +123,7 @@ def sheets(out, files, across=5, down=5, w=390, h=330):
             im.thumbnail((w - 12, h - 32))
             x, y = i % across * w + 6, i // across * h + 6
             sheet.paste(im, (x, y), im)
-            d.text((x, y + h - 26), f"{s + i + 1}  {path.stem[:44]}", fill="black", font=font)
+            d.text((x, y + h - 26), f"{s + i + 1}  {path.stem.removeprefix("wp-content_uploads_")[-44:]}", fill="black", font=font)
         sheet.save(out / f"sheet-{s // (across * down) + 1:02}.png")
     (out / "index.json").write_text(json.dumps([{"n": i + 1, "file": str(p), "size": size} for i, (p, size) in enumerate(index)], indent=1, ensure_ascii=False))
     print(f"{len(index)} pictures on {-(-len(index) // (across * down))} sheets: {out}/sheet-*.png")
