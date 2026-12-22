@@ -3,16 +3,23 @@
 
   kit.py list [space]              components, how many spaces have each, how many versions
   kit.py add <space> <name>...     copy components and what they import; never overwrites
+  kit.py docs <name>               usage guide and examples (from the registry)
   kit.py check [space]             components off the standard, and design-rule breaks
+
+A component no space has yet comes from the registry the kit started from: the archived repo
+technobbq/miso, read with `gh`.
 
 Run inside the repo (or a worktree of it), or pass --repo <path>.
 """
-import argparse, hashlib, json, re, shutil, subprocess, sys
+import argparse, hashlib, json, re, subprocess, sys
 from collections import Counter
 from pathlib import Path
 
 # Where no version has a majority, the space whose copy is the standard.
 STANDARD = {"card.tsx": "ideas"}
+
+REGISTRY = "repos/technobbq/miso/contents/ui-components"
+REF = "6228ae7e267bab869b5b63417c4b5c2c6208d7d9"  # its last commit; the repo is archived
 
 RULES = [
     ("icons other than Tabler", None, re.compile(r"""from ['"](lucide-react|react-icons|@heroicons|@phosphor-icons|@radix-ui/react-icons)""")),
@@ -44,6 +51,25 @@ def load(root):
     }
 
 
+def registry(path=""):
+    """A registry file's text, or the folder's file names when no path is given."""
+    if path:
+        args = [f"{REGISTRY}/{path}?ref={REF}", "-H", "Accept: application/vnd.github.raw"]
+    else:
+        args = [f"{REGISTRY}?ref={REF}", "--jq", ".[].name"]
+    try:
+        r = subprocess.run(["gh", "api", *args], capture_output=True, text=True, timeout=30)
+    except (FileNotFoundError, subprocess.TimeoutExpired) as e:
+        sys.exit(f"Can't read the registry: {e}")
+    if r.returncode:
+        sys.exit(f"Can't read {path or 'the registry'} from technobbq/miso: {r.stderr.strip()}")
+    return r.stdout
+
+
+def registry_files():
+    return {n.rsplit(".", 1)[0]: n for n in registry().split() if re.search(r"(?<!\.test)\.tsx?$", n)}
+
+
 def digest(p):
     return hashlib.md5(p.read_bytes()).hexdigest()
 
@@ -73,42 +99,50 @@ def cmd_list(kit, space):
         versions = len(set(map(digest, copies)))
         mark = ("has  " if name in kit[space] else "lacks") + " " if space else ""
         print(f"{mark}{name.rsplit('.', 1)[0]:<15} {len(copies):>2} spaces" + (f"  {versions} versions" if versions > 1 else ""))
+    used = {n.rsplit(".", 1)[0] for files in kit.values() for n in files}
+    print("In the registry, not used yet: " + ", ".join(sorted(set(registry_files()) - used)))
 
 
 def cmd_add(root, kit, space, names):
     need_space(kit, space)
     known = {n.rsplit(".", 1)[0]: n for files in kit.values() for n in files}
-    todo, seen, packages, plan = list(names), set(), set(), []
+    todo, seen, packages, plan, extra = list(names), set(), set(), [], None
     while todo:
         stem = todo.pop(0)
         if stem in seen:
             continue
         seen.add(stem)
-        if stem not in known:
-            sys.exit(f"No component '{stem}'. Run: kit.py list")
-        name = known[stem]
-        have = name in kit[space]
-        src = kit[space][name] if have else standard(kit, name)
-        if src is None:
-            sys.exit(f"'{stem}' has versions with no majority. Pick one and pin it in STANDARD.")
+        if stem in known:
+            name = known[stem]
+            have = name in kit[space]
+            src = kit[space][name] if have else standard(kit, name)
+            if src is None:
+                sys.exit(f"'{stem}' has versions with no majority. Pick one and pin it in STANDARD.")
+            text, origin = src.read_text(), src.parts[-4]
+        else:
+            extra = extra if extra is not None else registry_files()
+            if stem not in extra:
+                sys.exit(f"No component '{stem}'. Run: kit.py list")
+            name, have = extra[stem], False
+            text, origin = registry(name), "the registry; new to the spaces"
         if not have:
-            plan.append((src, name))
-        for mod in re.findall(r"""from ['"]([^'"]+)['"]""", src.read_text()):
+            plan.append((name, text, origin))
+        for mod in re.findall(r"""from ['"]([^'"]+)['"]""", text):
             if mod.startswith("./"):
                 todo.append(mod[2:])
             elif not mod.startswith("."):
                 packages.add("/".join(mod.split("/")[: 2 if mod.startswith("@") else 1]))
     dest = root / "workspaces" / space / ".miso"
     (dest / "ui").mkdir(exist_ok=True)
-    for src, name in plan:
-        shutil.copyfile(src, dest / "ui" / name)
-        print(f"added {name}  (from {src.parts[-4]})")
+    for name, text, origin in plan:
+        (dest / "ui" / name).write_text(text)
+        print(f"added {name}  (from {origin})")
     if not plan:
         print("Nothing to add: the space already has them.")
     pkg = json.loads((dest / "package.json").read_text())
     missing = sorted(packages - set(pkg.get("dependencies", {})) - set(pkg.get("devDependencies", {})))
     if missing:
-        print(f"Needs packages: {' '.join(missing)}. Use the version another space has.")
+        print(f"Needs packages: {' '.join(missing)}. Use the version another space has, or the latest if none does.")
 
 
 def cmd_check(root, kit, space):
@@ -152,7 +186,10 @@ def main():
     add = sub.add_parser("add")
     add.add_argument("space")
     add.add_argument("names", nargs="+")
+    sub.add_parser("docs").add_argument("name")
     a = ap.parse_args()
+    if a.cmd == "docs":
+        return print(registry(f"docs/{a.name}.md"))
     root = find_repo(a.repo)
     kit = load(root)
     if a.cmd == "list":

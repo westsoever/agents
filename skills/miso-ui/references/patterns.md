@@ -21,6 +21,9 @@ Paths are under `workspaces/`. Checked against `main` on 2026-12-22. Open the fi
 | Labelled form field | `Field` | `ibtikar/.miso/ui/field.tsx` |
 | Explanation on hover | `Tooltip` | Needs `TooltipProvider` at the view's root |
 | Chart | `ChartContainer` + recharts | Colours `var(--chart-1)` to `var(--chart-5)` |
+| Search and pick from a long list | `combobox` | Registry only so far; `kit.py docs combobox` |
+| On or off | `switch` | Registry only so far. `Checkbox` when it is one of several |
+| Actions behind a "..." button | `dropdown-menu` | Registry only so far |
 | Loading | `Skeleton` | `Spinner` only inside a button or for a small wait |
 
 Menus, dialogs and tooltips must go through `ScopedPortal` (the kit's versions do), or they lose the space's styles.
