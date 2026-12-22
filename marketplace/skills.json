@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-22 02:14",
+ "generated": "2026-12-22 02:32",
  "source": "~/.agents/skills",
- "count": 57,
+ "count": 58,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
  "skills": [
   {
@@ -117,6 +117,12 @@
    "description": "Build any UI (a card, object, widget, dashboard, form, screen or whole website) from the owner's hot-ui component library, so it is made of existing components and stays within 3% of their original design. Also covers screens on misobbq.vercel.app (the TechBBQ miso/Tamari workspace) and copying the library into a new project. Use when the user says 'build a card', 'make a landing page', 'build a view', 'make a widget', 'dashboard', 'use my components', 'make it consistent', 'which component do I use', 'start a project with my UI library', or types /hot-ui.",
    "manual": false,
    "path": "~/.agents/skills/hot-ui"
+  },
+  {
+   "name": "hot-ui-analyze",
+   "description": "Make a visual overview of every UI component a product shows: collect all pictures from its website (or take the user's screenshots), lay them out on numbered contact sheets, measure colours, fonts, corners and shadows, and list each distinct component with what it does and whether hot-ui already has it. Use when the user says 'analyze this UI', 'which components do they use', 'capture all the cards on this site', 'overview of these screenshots', 'UI inventory', 'study this design', or types /hot-ui-analyze. It only analyses; building the components is /hot-ui.",
+   "manual": false,
+   "path": "~/.agents/skills/hot-ui-analyze"
   },
   {
    "name": "humanizer",
