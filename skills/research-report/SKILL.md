@@ -60,17 +60,32 @@ get separate charts or a note saying so.
 `template.tex` has working examples: `\chart{title}{plot}{source}`, the `bars` and `stacked` styles,
 a table and a source list. Any other pgfplots or TikZ figure is fine too.
 
-## 4. Build and look
+## 4. Write the draft
 
 Copy `template.tex` to `<place>/<slug>.tex`, replace its body, and keep or change the preamble
 (two colours, `accent` and `soft`; use the project's own if it has them). Body text is
-10pt Computer Modern (as Latin Modern) and the
-heading sizes are set in proportion to it, so change them together.
+10pt Computer Modern (as Latin Modern) and the heading sizes are in proportion to it, so change them
+together.
 
 - **Place:** where the owner says; else `report/` next to the source note; else the current
   project's folder for research or docs. Don't overwrite another report, and don't put it in a
   folder that a push publishes.
 - **Escape** `% & $ # _` with a backslash. Quotes are ` ``x'' `, ranges `--`.
+
+## 5. Humanize it once
+
+When the first full draft is written, invoke the `humanizer` skill on the `.tex` in file mode, once.
+Give it these limits with the file:
+
+- **Keep the register scientific:** neutral, precise, third person or "we". Keep technical terms, and
+  add no opinions, humour or chatty phrasing.
+- **Keep hedges and caveats** ("suggests", "in one study", "not significant", sample sizes). They carry
+  meaning and are not filler.
+- **Change prose only:** the abstract, body, headings, chart titles and notes, and table text. Leave
+  commands, `\cite` keys, labels, numbers, chart data, direct quotations, source titles and links as
+  they are. The bold lead-ins in lists may stay.
+
+## 6. Build and look
 
 ```bash
 bash ~/.agents/skills/research-report/scripts/build.sh <slug>.tex
@@ -81,7 +96,9 @@ overfull boxes and undefined references. Fix both. Then render the pages
 (`pdftoppm -r 70 -png <slug>.pdf <scratch folder>/p`) and look at every one: overlapping labels,
 charts split from their title, text in the margin, nearly empty pages.
 
-## 5. Check against the list
+## 7. Check against the list
+
+This comes after the humanizer, so it also catches a fact, number or caveat lost in the rewording.
 
 Go through the list from step 1: each line is in the PDF, or in the "left out" list with a reason.
 Then go the other way: each number and claim in the PDF is in the list and matches its source.
