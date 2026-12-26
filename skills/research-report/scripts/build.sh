@@ -16,7 +16,7 @@ command -v xelatex >/dev/null || { echo "xelatex not found. Install MacTeX or Ba
 
 # 1. LaTeX packages the template needs (BasicTeX lacks some of them).
 missing=()
-for p in fontspec microtype xcolor booktabs tabularx titlesec enumitem fancyhdr tcolorbox parskip xurl tikz hyperref environ tikzfill pdfcol trimspaces; do
+for p in fontspec microtype xcolor booktabs tabularx titlesec enumitem fancyhdr tcolorbox parskip xurl needspace longtable tikz pgfplots hyperref environ tikzfill pdfcol trimspaces; do
   kpsewhich "$p.sty" >/dev/null || missing+=("$p")
 done
 if [ ${#missing[@]} -gt 0 ]; then
@@ -55,6 +55,7 @@ for i in 1 2; do
   fi
 done
 over="$(grep -c 'Overfull' "$base.log" || true)"
+grep 'Overfull' "$base.log" | sort -u || true
 undef="$(grep -cE '(Reference|Citation).*undefined' "$base.log" || true)"
 rm -f "$base.aux" "$base.log" "$base.out"
 pages="$(pdfinfo "$base.pdf" 2>/dev/null | awk '/^Pages/ {print $2}')"
