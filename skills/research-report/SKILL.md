@@ -1,12 +1,12 @@
 ---
 name: research-report
-description: Turns findings into a simple, well-set PDF report, written in LaTeX with charts and tables. Has no fixed table of contents - the sections follow from the findings, and nothing relevant gets filtered out. Input is the research in the current chat, a note, a folder, or any mix the owner points at. Use when the owner types /research-report, or asks to "make a report/PDF of this research", "turn this into a report", "compile the research into a .tex/.pdf".
+description: Turns findings into a simple, well-set PDF report, written in LaTeX with a title page, charts and tables. Has no fixed table of contents - the sections follow from the findings, and nothing relevant gets filtered out. Input is the research in the current chat, a note, a folder, or any mix the owner points at. Use when the owner types /research-report, or asks to "make a report/PDF of this research", "turn this into a report", "compile the research into a .tex/.pdf".
 ---
 
 # /research-report
 
 Write the findings up as a PDF, in LaTeX. This skill supplies the typesetting: a preamble, chart
-styles and a build script. It does not prescribe sections, boxes or an order.
+styles, a title page and a build script. It does not prescribe sections, boxes or an order.
 
 ```
 /research-report                       # everything found in this chat
@@ -32,6 +32,10 @@ Length is not a reason: put detail in a table, a chart or an appendix.
 Group the list into the sections a reader would want, and name each after what it says. Open with
 the conclusion. Otherwise there is no required section: add, merge or drop freely.
 
+The one fixed part is the title page: the report's title and subtitle, author Lennert Jessen, the
+date, and publisher Sunseekerlabs. `\makereporttitle` sets it, always alone on page 1; fill in
+`\reporttitle`, `\reportsubtitle` and `\reportdate`.
+
 Write plain, short sentences and explain terms on first use. Three things keep it honest:
 
 - Every fact has a source (`\cite`). Your own reasoning is welcome, and is worded as such.
@@ -52,7 +56,8 @@ a table and a source list. Any other pgfplots or TikZ figure is fine too.
 ## 4. Build and look
 
 Copy `template.tex` to `<place>/<slug>.tex`, replace its body, and keep or change the preamble
-(two colours, `accent` and `soft`; use the project's own if it has them).
+(two colours, `accent` and `soft`; use the project's own if it has them). Body text is 10pt and the
+heading sizes are set in proportion to it, so change them together.
 
 - **Place:** where the owner says; else `report/` next to the source note; else the current
   project's folder for research or docs. Don't overwrite another report, and don't put it in a

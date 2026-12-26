@@ -1,7 +1,7 @@
 % Build: bash ~/.agents/skills/research-report/scripts/build.sh <this file>
 % The preamble is the house style. The body below is a set of parts to copy, change or delete:
 % it is NOT an outline. The sections come from the findings.
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 
 \usepackage[margin=2.4cm]{geometry}
 \usepackage{fontspec}
@@ -21,9 +21,11 @@
 \newcommand{\reporttitle}{Report title}
 \newcommand{\reportsubtitle}{What it covers, in one line}
 \newcommand{\reportdate}{1 January 2027}
+\newcommand{\reportauthor}{Lennert Jessen}
+\newcommand{\reportpublisher}{Sunseekerlabs}
 
 \usepackage[colorlinks=true, allcolors=accent]{hyperref}
-\hypersetup{pdftitle={\reporttitle}}
+\hypersetup{pdftitle={\reporttitle}, pdfauthor={\reportauthor}}
 
 \linespread{1.12}
 \setlist{itemsep=0.35em, parsep=0pt, topsep=0.3em, leftmargin=1.4em}
@@ -32,8 +34,8 @@
 \renewcommand{\arraystretch}{1.25}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
-\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.6em}{}
-\titleformat{\subsection}{\large\bfseries}{}{0pt}{}
+\titleformat{\section}{\fontsize{13.2}{16.4}\selectfont\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\fontsize{11}{13.6}\selectfont\bfseries}{}{0pt}{}
 \titlespacing*{\section}{0pt}{1.6em}{0.5em}
 \titlespacing*{\subsection}{0pt}{1.1em}{0.2em}
 \pagestyle{fancy}
@@ -42,11 +44,16 @@
 \fancyfoot[L]{\footnotesize\color{muted}\reporttitle}
 \fancyfoot[R]{\footnotesize\color{muted}\thepage}
 
-% Title block.
+% Title page, always page 1 and on its own: title, subtitle, author, date, publisher.
 \newcommand{\makereporttitle}{%
-  {\small\color{muted}\reportdate\par}\vspace{0.3em}
-  {\fontsize{26}{30}\selectfont\bfseries\raggedright\reporttitle\par}\vspace{0.2em}
-  {\fontsize{14}{18}\selectfont\color{muted}\raggedright\reportsubtitle\par}\vspace{0.8em}}
+  \begin{titlepage}\raggedright\vspace*{0.28\textheight}
+  {\fontsize{23.6}{27.5}\selectfont\bfseries\reporttitle\par}\vspace{0.5em}
+  {\fontsize{12.8}{16.5}\selectfont\color{muted}\reportsubtitle\par}
+  \vfill
+  {\bfseries\reportauthor\par}\vspace{0.2em}
+  {\color{muted}\reportdate\par}\vspace{0.2em}
+  {\color{muted}\reportpublisher\par}
+  \end{titlepage}\setcounter{page}{2}}
 
 % A figure that stays where it is written: \chart{what it shows}{the plot}{source and caveat}
 \newcommand{\chart}[3]{\par\nobreak\vspace{0.3em}\noindent\begin{minipage}{\textwidth}\raggedright

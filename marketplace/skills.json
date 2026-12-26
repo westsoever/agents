@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26 22:17",
+ "generated": "2026-12-26 22:23",
  "source": "~/.agents/skills",
  "count": 59,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
@@ -222,7 +222,7 @@
   },
   {
    "name": "research-report",
-   "description": "Turns findings into a simple, well-set PDF report, written in LaTeX with charts and tables. Has no fixed table of contents - the sections follow from the findings, and nothing relevant gets filtered out. Input is the research in the current chat, a note, a folder, or any mix the owner points at. Use when the owner types /research-report, or asks to \"make a report/PDF of this research\", \"turn this into a report\", \"compile the research into a .tex/.pdf\".",
+   "description": "Turns findings into a simple, well-set PDF report, written in LaTeX with a title page, charts and tables. Has no fixed table of contents - the sections follow from the findings, and nothing relevant gets filtered out. Input is the research in the current chat, a note, a folder, or any mix the owner points at. Use when the owner types /research-report, or asks to \"make a report/PDF of this research\", \"turn this into a report\", \"compile the research into a .tex/.pdf\".",
    "manual": false,
    "path": "~/.agents/skills/research-report"
   },
