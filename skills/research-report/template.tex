@@ -9,7 +9,7 @@
   ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
 \usepackage{microtype, parskip, xurl}
 \usepackage[table]{xcolor}
-\usepackage{booktabs, tabularx, longtable, array, enumitem, titlesec, fancyhdr, needspace}
+\usepackage{booktabs, tabularx, longtable, array, enumitem, titlesec, fancyhdr}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 
@@ -26,7 +26,9 @@
 \hypersetup{pdftitle={\reporttitle}}
 
 \linespread{1.12}
-\setlist{itemsep=0.25em, topsep=0.3em, leftmargin=1.4em}
+\setlist{itemsep=0.35em, parsep=0pt, topsep=0.3em, leftmargin=1.4em}
+\emergencystretch=2em
+\makeatletter\@beginparpenalty=10000\makeatother  % keep a list with the line that introduces it
 \renewcommand{\arraystretch}{1.25}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
@@ -47,15 +49,16 @@
   {\fontsize{14}{18}\selectfont\color{muted}\raggedright\reportsubtitle\par}\vspace{0.8em}}
 
 % A figure that stays where it is written: \chart{what it shows}{the plot}{source and caveat}
-\newcommand{\chart}[3]{\par\needspace{5cm}\vspace{0.5em}{\bfseries\small\raggedright #1\par}\vspace{0.2em}%
-  {\centering #2\par}{\footnotesize\color{muted}\raggedright #3\par}\vspace{0.7em}}
+\newcommand{\chart}[3]{\par\nobreak\vspace{0.3em}\noindent\begin{minipage}{\textwidth}\raggedright
+  {\bfseries\small #1\par}\vspace{0.7em}{\centering #2\par}\vspace{0.4em}{\footnotesize\color{muted}#3\par}%
+  \end{minipage}\par\vspace{0.5em}}
 
 % Horizontal bars (labels are easy to read). Set ytick, yticklabels, height and xmax per chart.
 \pgfplotsset{
   barbase/.style={width=0.58\textwidth, scale only axis, y dir=reverse, xmin=0, bar width=11pt,
     axis x line=none, axis y line*=left, y axis line style={draw=none}, tick style={draw=none},
     enlarge y limits={abs=0.6}, point meta=rawx, /pgf/number format/assume math mode=true,
-    yticklabel style={font=\small, align=right, text width=0.32\textwidth},
+    yticklabel style={font=\small, align=flush right, text width=0.32\textwidth},
     every node near coord/.append style={font=\small}},
   bars/.style={barbase, xbar, bar shift=0pt, nodes near coords,
     every node near coord/.append style={anchor=west}},
@@ -86,11 +89,12 @@ A claim with its source \cite{example}. Our own reasoning says so in the sentenc
 \legend{Yes, No}
 \end{axis}\end{tikzpicture}}{Source \cite{example}.}
 
-\begin{tabularx}{\textwidth}{@{}P{3.5cm} L@{}}
+A line that introduces the table.
+\par\nobreak\noindent\begin{tabularx}{\textwidth}{@{}P{3.5cm} L@{}}  % \nobreak keeps it with that line
 \toprule
 \textbf{Item} & \textbf{What it says} \\
 \midrule
-One & Tables that run over a page: use longtable with P\{\ldots\} columns. \\
+One & This table stays whole. For one longer than a page, use longtable with P\{\ldots\} columns. \\
 \bottomrule
 \end{tabularx}
 

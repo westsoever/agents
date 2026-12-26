@@ -16,7 +16,7 @@ command -v xelatex >/dev/null || { echo "xelatex not found. Install MacTeX or Ba
 
 # 1. LaTeX packages the template needs (BasicTeX lacks some of them).
 missing=()
-for p in fontspec microtype xcolor booktabs tabularx titlesec enumitem fancyhdr tcolorbox parskip xurl needspace longtable tikz pgfplots hyperref environ tikzfill pdfcol trimspaces; do
+for p in fontspec microtype xcolor booktabs tabularx titlesec enumitem fancyhdr tcolorbox parskip xurl longtable tikz pgfplots hyperref environ tikzfill pdfcol trimspaces; do
   kpsewhich "$p.sty" >/dev/null || missing+=("$p")
 done
 if [ ${#missing[@]} -gt 0 ]; then
