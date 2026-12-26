@@ -3,10 +3,8 @@
 % it is NOT an outline. The sections come from the findings.
 \documentclass[10pt,a4paper]{article}
 
-\usepackage[margin=2.4cm]{geometry}
-\usepackage{fontspec}
-\setmainfont{Inter}[Path=fonts/, Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold,
-  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\usepackage[hmargin=1.6cm, vmargin=2.4cm]{geometry}
+\usepackage{fontspec}  % no font set: gives Latin Modern, the OpenType version of Computer Modern
 \usepackage{microtype, parskip, xurl}
 \usepackage[table]{xcolor}
 \usepackage{booktabs, tabularx, longtable, array, enumitem, titlesec, fancyhdr}
@@ -55,6 +53,8 @@
   {\color{muted}\reportpublisher\par}
   \end{titlepage}\setcounter{page}{2}}
 
+\renewenvironment{abstract}{\section*{Abstract}}{}
+
 % A figure that stays where it is written: \chart{what it shows}{the plot}{source and caveat}
 \newcommand{\chart}[3]{\par\nobreak\vspace{0.3em}\noindent\begin{minipage}{\textwidth}\raggedright
   {\bfseries\small #1\par}\vspace{0.7em}{\centering #2\par}\vspace{0.4em}{\footnotesize\color{muted}#3\par}%
@@ -78,6 +78,11 @@
 \begin{document}
 \makereporttitle
 
+\begin{abstract}
+The question, how it was answered, the main findings and how sure they are, in running text.
+\end{abstract}
+
+\newpage
 \section{A section named after what was found}
 A claim with its source \cite{example}. Our own reasoning says so in the sentence.
 
@@ -105,6 +110,7 @@ One & This table stays whole. For one longer than a page, use longtable with P\{
 \bottomrule
 \end{tabularx}
 
+\newpage
 \renewcommand{\refname}{Sources}
 \begin{thebibliography}{99}\small\raggedright
 \bibitem{example} Author. \href{https://example.org}{Title}. Publisher, year.

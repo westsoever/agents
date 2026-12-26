@@ -2,7 +2,7 @@
 # Build a research-report .tex into a .pdf next to it.
 # Usage: build.sh path/to/report.tex
 # - Installs missing LaTeX packages into the user TeX tree (tlmgr --usermode, no sudo).
-# - Puts Inter (OFL, rsms/inter release) into fonts/ next to the .tex if it is not there,
+# - For older reports that use Inter: puts Inter (OFL, rsms/inter release) into fonts/ next to the .tex if it is not there,
 #   from a cache in ~/.cache/research-report/inter.
 # - Runs xelatex twice (links), prints errors and overfull boxes, removes aux files.
 set -euo pipefail
@@ -25,7 +25,8 @@ if [ ${#missing[@]} -gt 0 ]; then
   tlmgr --usermode install "${missing[@]}" >/dev/null
 fi
 
-# 2. Inter next to the report.
+# 2. Inter next to the report, only for older reports that load it from fonts/.
+if grep -q '{Inter}.*Path=fonts/' "$tex"; then
 cache="$HOME/.cache/research-report/inter"
 need=(Inter-Regular.otf Inter-Bold.otf Inter-Italic.otf Inter-BoldItalic.otf)
 if [ ! -f "$cache/Inter-Regular.otf" ]; then
@@ -44,6 +45,7 @@ mkdir -p "$dir/fonts"
 for f in "${need[@]}" Inter-LICENSE-OFL.txt; do
   [ -f "$dir/fonts/$f" ] || cp "$cache/$f" "$dir/fonts/"
 done
+fi
 
 # 3. Build twice.
 cd "$dir"

@@ -1,12 +1,12 @@
 ---
 name: research-report
-description: Turns findings into a simple, well-set PDF report, written in LaTeX with a title page, charts and tables. Has no fixed table of contents - the sections follow from the findings, and nothing relevant gets filtered out. Input is the research in the current chat, a note, a folder, or any mix the owner points at. Use when the owner types /research-report, or asks to "make a report/PDF of this research", "turn this into a report", "compile the research into a .tex/.pdf".
+description: Turns findings into a simple, well-set PDF report, written in LaTeX with a title page, abstract, charts and tables. Has no fixed table of contents - the sections follow from the findings, and nothing relevant gets filtered out. Input is the research in the current chat, a note, a folder, or any mix the owner points at. Use when the owner types /research-report, or asks to "make a report/PDF of this research", "turn this into a report", "compile the research into a .tex/.pdf".
 ---
 
 # /research-report
 
 Write the findings up as a PDF, in LaTeX. This skill supplies the typesetting: a preamble, chart
-styles, a title page and a build script. It does not prescribe sections, boxes or an order.
+styles, a title page and a build script. The findings decide the sections and their order.
 
 ```
 /research-report                       # everything found in this chat
@@ -29,12 +29,17 @@ Length is not a reason: put detail in a table, a chart or an appendix.
 
 ## 2. Let the findings decide the shape
 
-Group the list into the sections a reader would want, and name each after what it says. Open with
-the conclusion. Otherwise there is no required section: add, merge or drop freely.
+Group the list into the sections a reader would want, and name each after what it says. Add, merge
+or drop sections freely.
 
-The one fixed part is the title page: the report's title and subtitle, author Lennert Jessen, the
-date, and publisher Sunseekerlabs. `\makereporttitle` sets it, always alone on page 1; fill in
-`\reporttitle`, `\reportsubtitle` and `\reportdate`.
+Only the frame is fixed, and `template.tex` already has it:
+
+1. **Title page**, alone on page 1: title, subtitle, author Lennert Jessen, date, publisher
+   Sunseekerlabs. Fill in `\reporttitle`, `\reportsubtitle` and `\reportdate`.
+2. **Abstract** in running text, never an "In short" list: the question, how it was answered, the main
+   findings, and how sure they are.
+3. **Section 1 on a fresh page** (`\newpage` before it).
+4. **Sources on a fresh page** (`\newpage` before them).
 
 Write plain, short sentences and explain terms on first use. Three things keep it honest:
 
@@ -56,7 +61,8 @@ a table and a source list. Any other pgfplots or TikZ figure is fine too.
 ## 4. Build and look
 
 Copy `template.tex` to `<place>/<slug>.tex`, replace its body, and keep or change the preamble
-(two colours, `accent` and `soft`; use the project's own if it has them). Body text is 10pt and the
+(two colours, `accent` and `soft`; use the project's own if it has them). Body text is
+10pt Computer Modern (as Latin Modern) and the
 heading sizes are set in proportion to it, so change them together.
 
 - **Place:** where the owner says; else `report/` next to the source note; else the current
@@ -68,7 +74,7 @@ heading sizes are set in proportion to it, so change them together.
 bash ~/.agents/skills/research-report/scripts/build.sh <slug>.tex
 ```
 
-It installs missing LaTeX packages without sudo, adds the Inter font, builds twice, and prints
+It installs missing LaTeX packages without sudo, builds twice, and prints
 overfull boxes and undefined references. Fix both. Then render the pages
 (`pdftoppm -r 70 -png <slug>.pdf <scratch folder>/p`) and look at every one: overlapping labels,
 charts split from their title, text in the margin, nearly empty pages.
