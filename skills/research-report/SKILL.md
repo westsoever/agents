@@ -41,11 +41,13 @@ Only the frame is fixed, and `template.tex` already has it:
 3. **Section 1 on a fresh page** (`\newpage` before it).
 4. **Sources on a fresh page** (`\newpage` before them).
 
-Write plain, short sentences and explain terms on first use. Three things keep it honest:
+Write plain, short sentences and explain terms on first use. These rules always hold:
 
 - Every fact has a source (`\cite`). Your own reasoning is welcome, and is worded as such.
 - Shortening never makes a claim stronger or drops a caveat that changes its meaning. Say what was
   only skimmed or could not be opened.
+- The report never says that Claude or any AI wrote it or helped: not in the text, the limits section,
+  the title page or the PDF file details. The author is Lennert Jessen.
 - Private facts (the owner's files, repos, accounts) stay out unless the owner asked for them.
 
 ## 3. Draw what is easier to see
