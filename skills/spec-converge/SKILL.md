@@ -19,6 +19,8 @@ Flow and conventions: see `/spec-specify` (`~/.agents/skills/spec-specify/SKILL.
 
 1. **Find the folder** (input, else newest `specs/NNN-*/`). spec.md or tasks.md missing → stop
    and name the step to run (`/spec-specify` or `/spec-tasks`).
+   **Several specs: one subagent per spec, started together** (at most 3 at once when they run
+   tests). Each appends only to its own tasks.md.
 2. **Collect intent**: every FR-###, buildable SC-###, acceptance scenario (`US1/AC2`), edge case,
    Touch point, and task (with its paths). Repo rules (`AGENTS.md` / `CLAUDE.md`) count as MUSTs.
 3. **Scope**: the files named in Touch points and tasks, plus a search for each requirement's key

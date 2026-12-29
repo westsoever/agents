@@ -15,6 +15,8 @@ reading the code replace it.
 1. **Find the spec** (folder in the input, else newest `specs/NNN-*/spec.md`). Missing →
    `/spec-specify` first. Open `[NEEDS CLARIFICATION]` markers that change what gets built →
    stop and suggest `/spec-clarify`. An existing tasks.md → ask before replacing it.
+   **Several specs: one subagent per spec, started together**, after these checks. Each writes only
+   its own tasks.md and reports what it needs from, or contradicts in, the other specs.
 2. **Read** the spec, the repo rules (`AGENTS.md` / `CLAUDE.md`), and the code named in Touch
    points. Confirm each path exists; find the right path for anything new by following the
    repo's existing layout.

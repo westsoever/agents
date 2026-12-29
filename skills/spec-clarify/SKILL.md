@@ -12,6 +12,9 @@ Flow and conventions: see `/spec-specify` (`~/.agents/skills/spec-specify/SKILL.
 
 1. **Find the spec.** The folder named in the input, else the newest `specs/NNN-*/spec.md`. Several
    candidates and nothing named → ask which. No spec → tell the owner to run `/spec-specify` first.
+   **Several specs: one subagent per spec, started together**, for steps 2-4 only: each returns its
+   ranked questions and edits nothing. You ask the owner (step 5) and write the answers (step 6)
+   here, spec by spec, because a subagent can't ask him.
 2. **Read** the spec and the repo rules (`AGENTS.md` / `CLAUDE.md`).
 3. **Scan for gaps.** Mark each area Clear / Partial / Missing:
    - Scope: goals, out of scope, who the users and roles are.

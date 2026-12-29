@@ -30,7 +30,8 @@ Conventions:
 
 1. **Input.** The description is the text after the command, or the brief/file the owner points
    at. Empty → ask for it. A brief with several features → one spec per feature (ask only if the
-   split is unclear), each its own folder.
+   split is unclear), each its own folder. **Several specs: one subagent per spec, started
+   together.** Give each its `NNN-slug` first, so two don't take the same number.
 2. **Read before writing.** Read the repo rules and look up the code the feature touches
    (grep, read the key files). Note what already exists so the spec doesn't ask for it again.
 3. **Write spec.md** with the template below. Rules:
