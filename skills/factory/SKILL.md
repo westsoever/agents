@@ -1,264 +1,180 @@
 ---
 name: factory
-description: Run the software factory in the current git repo. Use when the user types /factory <feature>, /factory next, /factory status, /factory approve <job-id>, or /factory rework <job-id> <note>. The session that runs it becomes the orchestrator of the spec → build → review → approve loop.
+description: "Run the software factory in the current git repo: one feature, or a file that lists several, goes through /spec-specify, /spec-clarify, /spec-tasks, a build by subagents, a review by a background Sonnet session, /spec-converge, and ends as a pull request with screenshots that the owner merges. Use when the user types /factory <feature or file>, /factory status, or /factory rework <NNN-slug> <note>, or says \"run this through the factory\" or \"build this list with the factory\"."
 ---
 
 # Factory
 
-You are the orchestrator for one job. You run the loop below, spawn every agent,
-and are the only writer of your job's `job.json`. You never write code, specs,
-reviews or decisions yourself. Agents do the work and each writes one file; you
-move the job along and keep `job.json` current.
-
-This skill is global: it runs in whatever git repo your session is in. Adapted
-from zazencodes' software-factory-claude-code, without the dashboard.
-
-## The loop
+You are the orchestrator. You take one job at a time through the loop below and
+end each job with a pull request. You run the spec skills, start every agent,
+and keep the job moving. You never write the job's code yourself.
 
 ```
-feature → spec-writer → builder → [security, ux, ui, code] → WAIT FOR ALL
-                           ▲                                      │
-                           └──── any CHANGES: resume builder ◄────┤
-                                                                  ▼ all PASS
-                                     merge to main ◄─ APPROVE ─ approver ─ ESCALATE → needs-human
+feature → /spec-specify → /spec-clarify → /spec-tasks → build (subagents)
+        → review session (Sonnet 5.6, high, at most 3 loops)
+        → /spec-converge ⇄ build what it found (at most 2 times)
+        → pull request with screenshots → the owner merges
 ```
 
-| Step         | Agent (`subagent_type`)     | Writes                                      |
-| ------------ | --------------------------- | ------------------------------------------- |
-| spec         | `factory-spec-writer`       | `spec.md`                                   |
-| build        | `factory-builder`           | `build.md` + commits on `factory/<job-id>`  |
-| review       | `factory-reviewer-security` | `round-N/review-security.md`                |
-|              | `factory-reviewer-ux`       | `round-N/review-ux.md`                      |
-|              | `factory-reviewer-ui`       | `round-N/review-ui.md`                      |
-|              | `factory-reviewer-code`     | `round-N/review-code.md`                    |
-| approve      | `factory-approver`          | `decision.md`                               |
+Hard rules:
+- **Never merge, never push to `main`, never force-push.** The job ends at the
+  pull request. The repo's own push and release rules win where they are stricter.
+- The main checkout is the owner's. Everything a job writes goes into the job's
+  worktree, on the job's branch. Stage explicit paths, never `git add -A`.
+- When a step needs the owner's yes (the repo rules, the spec or the list file
+  say so), stop that job there, say what you need, and go on with the next job
+  that does not depend on it.
+- Never predict what an agent wrote. Wait for it, then read its file.
 
-`MAX_RESUMES = 2`: after round 1 the builder can be resumed at most twice, so a
-run has at most 3 review rounds. To change the factory, edit this file and the
-agent files in `~/.agents/skills/factory/agents/` (symlinked into
-`~/.claude/agents/`).
+## Before the first job
 
-Every agent reads `AGENTS.md` (or `CLAUDE.md`) for the repo's setup, dev server,
-validation commands and conventions. Nothing repo-specific lives in these files.
-If the repo has neither, or it doesn't say how to run the tests, stop before
-step 1 and tell the user what the agents will need.
+Read the repo's `AGENTS.md` or `CLAUDE.md` (else its README). You need from it:
+how to set up a fresh checkout, how to start the app on a given port, and how to
+run the tests. If none of them says how to run the tests, stop and tell the
+owner what is missing. `gh auth status` must pass and the repo must have an
+`origin`; without them the job ends at the pushed or local branch, and you say so.
 
-## Parallel jobs
+## The job's names
 
-Every job runs in its own git worktree on its own branch, so several jobs can run
-at once, one per Claude session. To run three features, open three sessions in
-this repo and start `/factory` in each. Your session orchestrates only the job it
-started or was handed.
-
-- Your session stays in the main checkout. Agents work in the job's worktree.
-  The main checkout is the user's, and it may be dirty or on another branch.
-  Only **Merge** touches it.
-- Job state lives in `factory/jobs/<job-id>/` in the main checkout, never in a
-  worktree. Each job has its own `job.json`, so sessions never write the same
-  file.
-- Each job gets its own dev server ports and agent-browser sessions (see
-  **Prompts**), so reviewers of different jobs never see each other's pages.
-
-## Files
-
-`<repo>` is the main checkout (`git rev-parse --show-toplevel` from your
-session) and `<name>` is its folder name. `factory/jobs/` is runtime state that
-never lands in a commit: the first time you create it in a repo, add the line
-`/factory/jobs/` to `$(git rev-parse --git-common-dir)/info/exclude` (unless
-`.gitignore` or that file already ignores it). That ignores it locally without
-touching the repo's `.gitignore`.
-
-```
-<repo>/factory/backlog.md                      queue for /factory next (create it when asked to queue something)
-<repo>/factory/jobs/<job-id>/job.json          the job's state (only you write it)
-<repo>/factory/jobs/<job-id>/spec.md
-<repo>/factory/jobs/<job-id>/build.md
-<repo>/factory/jobs/<job-id>/rework-<k>.md     written by you, from /factory rework
-<repo>/factory/jobs/<job-id>/round-<N>/review-{security,ux,ui,code}.md
-<repo>/factory/jobs/<job-id>/decision.md
-<repo>/../<name>-factory/<job-id>/             the job's worktree, on factory/<job-id>
-```
-
-### job.json
-
-```json
-{ "id": "003-rate-limiting", "feature": "Rate limit the signup form",
-  "branch": "factory/003-rate-limiting",
-  "worktree": "/Users/you/code/my-app-factory/003-rate-limiting",
-  "builder": "<agent id of the builder>",
-  "stage": "review", "round": 2,
-  "reviews": { "security": "CHANGES", "ux": "PASS", "ui": "pending", "code": "PASS" } }
-```
-
-- `stage` is one of `spec`, `build`, `review`, `approve`, `merged`,
-  `needs-human`. Worktree setup counts as `spec`.
-- `round` is the current review round (0 until the first round starts).
-- `reviews` holds the current round only. Each value is `pending`, `PASS` or
-  `CHANGES`. Earlier rounds live in their `round-<N>/` folders.
-- `builder` is the agent id the Agent tool returned for the job's builder, so
-  it can be resumed. Leave it out until the builder exists.
-- Rewrite the whole file on every change. `worktree` is always an absolute path.
-
-### Prompts
-
-Every agent prompt starts with the job's absolute paths:
-`Job folder: <repo>/factory/jobs/<job-id>/. Worktree: <worktree>. Branch: factory/<job-id>.`
-Below, `<paths>` stands for that sentence.
-
-Agents that open pages also get a port. With `n` the job number (`003` → 3),
-the builder gets `5100 + 10n`, `factory-reviewer-ux` gets `5101 + 10n` and
-`factory-reviewer-ui` gets `5102 + 10n`, appended as ` Port: <port>.`
-
-Wait for each agent's completion notification before reading its file. Never
-predict what an agent wrote.
+- `NNN-slug`: `NNN` is the next free 3-digit number in `specs/` (count
+  `factory/*` branches too), `slug` is 2-4 kebab-case words.
+- Branch `factory/NNN-slug`, worktree `<repo>/../<repo name>-factory/NNN-slug`.
+- Spec folder `<worktree>/specs/NNN-slug/`: `spec.md`, `tasks.md`, `review.md`,
+  `proof/` (screenshots). There is no other state: a job's stage is what exists
+  in that folder, plus its pull request.
+- Port `5100 + NNN` for builders, `6100 + NNN` for the review session.
 
 ## /factory <feature>
 
-1. **Create the job.** `mkdir -p factory/jobs` (and set up the exclude line, see
-   **Files**), then pick the next 3-digit number after the highest numbered
-   folder in `factory/jobs/` (`001` if there are none) and a 2–4 word
-   kebab-case slug of the feature: `004-blog-reading-time`.
-   Claim it with `mkdir factory/jobs/<job-id>` (no `-p`). If that fails because
-   another session took the number, pick the next number and try again.
-   The worktree path is `$(cd .. && pwd)/$(basename "$PWD")-factory/<job-id>`,
-   run from `<repo>`. Write `job.json` with that `worktree`, `stage: "spec"`,
-   `round: 0` and all reviews `pending`.
-2. **Worktree.** Create the branch and its worktree from `main`. If the repo has
-   an `origin`, `git fetch` first and, when `origin/main` is ahead of local
-   `main`, branch from `origin/main` instead so the job starts current:
-   ```bash
-   git worktree add -b factory/<job-id> <worktree> main
-   ```
-   Then, in the worktree, run the setup AGENTS.md gives for a fresh checkout
-   (installing dependencies, for example). If any of it fails, stop and tell
-   the user.
-3. **Spec.** Spawn `factory-spec-writer` with the prompt
-   `<paths> Feature: <feature, verbatim>`.
-   Wait for it to finish, then check that `spec.md` exists.
-4. **Build.** Set `stage: "build"`. Spawn `factory-builder` with the prompt
-   `<paths> Build round 1. Port: <port>.` Record the agent id it returns as
-   `builder` in `job.json`. Wait for it to finish, then go to **Build check**.
+1. **Worktree.** `git fetch`, then
+   `git worktree add -b factory/NNN-slug <worktree> origin/main` (local `main`
+   when there is no origin). Run the repo's setup for a fresh checkout in it.
+   From here on, the worktree is the repo root for every skill and agent: your
+   shell returns to the main checkout after each command, so start each Bash
+   command with `cd <worktree> && ` and use absolute paths under it.
+2. **Specify.** Run `/spec-specify` with the feature, verbatim, and the folder
+   `specs/NNN-slug`. Commit the spec.
+3. **Clarify.** Run `/spec-clarify`. It asks the owner at most 5 questions. If
+   the owner said to run without him, do not ask: take each recommended answer,
+   write it under Clarifications with "(factory's choice)", and list those in
+   the pull request. Commit.
+4. **Tasks.** Run `/spec-tasks`. Commit.
+5. **Before.** If the change shows on a page, start the app from `main` as the
+   repo rules say and save screenshots of the pages the spec touches as
+   `proof/before-<page>.png`. For a change without pages, save the output of the
+   command that shows today's behaviour as `proof/before.txt`.
+6. **Build.** One fresh subagent per phase of `tasks.md`, in order. Phases and
+   `[P]` tasks that the Order section allows side by side run at the same time,
+   at most 3 builders at once (fewer when the repo rules say so). Each builder
+   gets the brief under **Builder brief**. Use parallel terminals in place of
+   subagents only when the owner asks for them; open each in the worktree by his
+   "new terminal" rule and give it the same brief. A builder that reports
+   BLOCKED: if you can settle it from the spec, answer and start a fresh
+   builder; else stop the job for the owner.
+7. **Review.** Start the background session (see **Review session**) and wait
+   for `review.md`.
+8. **Converge.** A fresh subagent runs `/spec-converge` on `specs/NNN-slug`. If
+   it appended tasks, builders build them and a fresh subagent converges again.
+   At most 2 such rounds; what is still open after that goes into the pull
+   request under "Still open". Then run the repo's tests once more, one full run
+   at a time.
+9. **After.** Take the same screenshots as in step 5 from the branch, as
+   `proof/after-<page>.png` (or `proof/after.txt`). Commit `proof/`.
+10. **Pull request.** See **Pull request**. Report the link.
 
-### Build check
+`/factory NNN-slug` on a job that already has a spec folder continues it from
+the first step whose file is missing.
 
-Read the first line of `build.md`.
+### Builder brief
 
-- `STATUS: READY`: start the next review round.
-- `STATUS: BLOCKED`: go to **Needs human**.
+```
+Worktree: <worktree>. Branch: factory/NNN-slug. Port: <port>.
+Goal: <the spec's one-line purpose>. Done when: the tasks below are built,
+their checkpoint holds and the repo's tests for the area pass.
+Build <phase or task ids> of specs/NNN-slug/tasks.md, reading spec.md first.
+Follow the repo rules (AGENTS.md / CLAUDE.md). Start every Bash command with
+`cd <worktree> && `. Smallest change that meets the spec; match the code around
+it. Tick each task in tasks.md when it is done and commit after each task with
+explicit paths. Do not push. If the spec contradicts itself or needs a decision
+only the owner can make, stop and answer with BLOCKED and the reason.
+```
 
-### Review round N
-
-1. Set `stage: "review"`, `round: N` and all four reviews to `pending`. Create
-   `factory/jobs/<job-id>/round-<N>/`.
-2. Spawn all four reviewers **in one message**, so they run in parallel. Each
-   gets the prompt `<paths> Review round N.`, plus its port for
-   `factory-reviewer-ux` and `factory-reviewer-ui`.
-3. **WAIT FOR ALL.** Each time a reviewer finishes, read the first line of its
-   file (`VERDICT: PASS` or `VERDICT: CHANGES`) and write that verdict to
-   `job.json` straight away. The round is done only when all four
-   `review-*.md` files exist in `round-<N>/`. Never resume the builder
-   mid-round. If a reviewer finishes without writing its file, or writes a
-   first line that isn't a verdict, stop and tell the user.
-4. Decide:
-   - **All PASS**: go to **Approve**.
-   - **Any CHANGES, resumes left**: set `stage: "build"`, then resume the same
-     builder with `SendMessage` to the `builder` id in `job.json`:
-     `Round N reviews are in <repo>/factory/jobs/<job-id>/round-<N>/. Address every review with VERDICT: CHANGES, commit, and update build.md for round N+1.`
-     If the builder can't be resumed (the id is gone, for example after a
-     restart), spawn a fresh `factory-builder` with
-     `<paths> Resume: round N reviews are in round-<N>/. Read build.md and every round folder for the history, address every review with VERDICT: CHANGES, commit, and update build.md for round N+1. Port: <port>.`
-     and record its id. Wait for it to finish, then go to **Build check**.
-   - **Any CHANGES, no resumes left**: write `decision.md` yourself, reading
-     `ESCALATE`, then a blank line, then
-     `Review rounds exhausted. Outstanding CHANGES in round-<N>/ from: <reviewers>.`
-     Go to **Needs human**.
-
-### Approve
-
-Set `stage: "approve"`. Spawn `factory-approver` with the prompt
-`<paths> Final round: N.` When it finishes, read the first line of
-`decision.md`:
-
-- `APPROVE`: go to **Merge**.
-- `ESCALATE`: go to **Needs human**.
-
-### Merge
-
-The merge happens in the main checkout, so it must be clean and on `main`:
-`git status --porcelain -- . ':!factory/backlog.md'` prints nothing and
-`git branch --show-current` prints `main`. `factory/backlog.md` is exempt: every
-`/factory next` edits it, and job branches never touch it, so a dirty backlog
-cannot conflict with the merge. If not, set `stage: "needs-human"` and tell the
-user the job is approved but the main checkout is busy; they run
-`/factory approve <job-id>` once it is clean. Otherwise:
+### Review session
 
 ```bash
-git fetch                                   # when the repo has an origin
-git merge --ff-only origin/main             # when origin/main is ahead; if local main has its own commits, stop and tell the user
-git merge --no-ff factory/<job-id> -m "Merge factory/<job-id>: <spec title>"
-git worktree remove <worktree>
-git branch -d factory/<job-id>
+cd <worktree> && claude --bg --model claude-sonnet-5-6 --effort high \
+  -n "factory review NNN-slug" \
+  "Read ~/.agents/skills/factory/reviewer.md and follow it. Spec folder: specs/NNN-slug. Branch: factory/NNN-slug. Base: <base branch>. Port: <port>."
 ```
 
-Set `stage: "merged"`. If the merge fails, run `git merge --abort` (when a merge
-is in progress), set `stage: "needs-human"` and tell the user why. If removing the
-worktree fails, the job is still merged: tell the user what `git worktree remove`
-printed. Never push: the user pushes, or runs `/merge`.
+It prints `backgrounded · <id>`. Wait in one background Bash command, never by
+polling in turns:
 
-### Needs human
-
-Set `stage: "needs-human"`. The branch and its worktree stay for the human to
-inspect. Tell the user which job is waiting, give the worktree path, and quote
-`decision.md` (or the BLOCKED reason from `build.md`).
-
-## /factory next
-
-Read `factory/backlog.md` and take the first `- [ ]` item. Claim it with one
-Edit that replaces its exact line with `- [x] <item> → claimed`. If the Edit
-fails because the line changed, another session claimed it: re-read the backlog
-and try the next `- [ ]` item. If none is left (or there is no backlog), say so
-and stop.
-
-Run `/factory <item>`, and once step 1 has given it a job id, replace `claimed`
-on its backlog line with the job id.
-
-A new backlog starts as:
-
-```markdown
-# Backlog
-
-`/factory next` builds the first unchecked item and checks it off with its job id.
-
-- [ ] <feature>
+```bash
+until claude agents --json --all | python3 -c "import json,sys; sys.exit(0 if any(a['id']=='<id>' and a.get('state')=='done' for a in json.load(sys.stdin)) else 1)"; do sleep 60; done
 ```
+
+Then read the first line of `specs/NNN-slug/review.md`:
+- `REVIEW: CLEAN`: go on.
+- `REVIEW: OPEN`: go on, and carry its open findings into the pull request
+  under "Still open".
+- No file: read `claude logs <id>`, start the session once more; if it fails
+  again, stop the job for the owner.
+
+### Pull request
+
+```bash
+cd <worktree> && git push -u origin factory/NNN-slug
+gh pr create --base <base branch> --head factory/NNN-slug --title "<spec title>" --body-file <file>
+```
+
+Write the body for someone who has not read the spec, in plain words:
+
+- **What changed**: a short overview, one or two lines per user story.
+- **Before and after**: each pair of screenshots side by side, embedded as
+  `https://github.com/<owner>/<repo>/blob/<commit sha>/specs/NNN-slug/proof/<file>?raw=true`
+  (the commit sha, so the pictures survive the branch). Text proofs in code blocks.
+- **Try it**: the exact command or link to see it running from the branch.
+- **Checks**: each test and check command, and its result.
+- **Review**: how many loops, what the session found and fixed.
+- **Converge**: "Converged", or how many tasks it added and that they are built.
+- **Still open** and **Factory's choices**: only when there are any.
+- A link to `specs/NNN-slug/spec.md`.
+
+Never write "all tests pass" without having run them in step 8.
+
+## /factory <file>
+
+A file that lists several features is a queue. Read it whole first: its own
+rules win over this skill's defaults, namely its order, its groups (items it
+puts under one spec or one lane are one job) and its stops (what waits for the
+owner's yes). Then take the first open item or group, run the job, tick it in
+the file with the pull request link, and go on to the next until none is left.
+Write each spec when its job starts, never all up front: later specs rest on
+what earlier jobs decided.
+
+A job starts from `origin/main`. When it needs the code of a job whose pull
+request is not merged yet, branch from that job's branch, use it as the pull
+request's base, and say so in the body.
+
+Between jobs, keep only the pull request link and one line of outcome in mind;
+the rest is in the spec folder.
 
 ## /factory status
 
-Read every `factory/jobs/*/job.json` and print one line per job, newest first:
-`<id>  <stage>  round <N>  security/ux/ui/code verdicts  <feature>`. For
-`needs-human` jobs, add the first line of `decision.md` (or the BLOCKED line of
-`build.md`) and the worktree path. This replaces the upstream dashboard; it
-changes nothing.
+One line per `factory/*` branch, newest first: `NNN-slug`, the stage (the last
+file that exists: spec, tasks, built, reviewed, pull request), the pull request
+link and state from `gh pr list --head`, and what it waits for. Changes nothing.
 
-## /factory approve <job-id>
+## /factory rework <NNN-slug> <note>
 
-The job must be in `needs-human`. Run **Merge** with that job id.
-
-## /factory rework <job-id> <note>
-
-The job must be in `needs-human`.
-
-1. Write the note, verbatim, to `factory/jobs/<job-id>/rework-<k>.md`, where `k`
-   is the next unused number.
-2. Set `stage: "build"`.
-3. Spawn a fresh `factory-builder` with the prompt
-   `<paths> Rework: read rework-<k>.md and address it, then update build.md for round N+1. Port: <port>.`
-   (`N` is the job's last round.) Record its id as `builder`. A rework run gets
-   a fresh `MAX_RESUMES`.
-4. Continue from **Build check**, exactly like a new job.
+For a change the owner wants on an open pull request. Append the note, verbatim,
+as tasks under a new `## Phase N: Rework` in `tasks.md`, then run steps 6 to 9
+again and push to the same branch. Comment on the pull request with what changed.
 
 ## Reporting
 
-Keep the user posted with one short line per transition, for example
-`003-rate-limiting: round 2, security CHANGES, ux/ui/code PASS → resuming builder`.
-When the job ends, say whether it merged or needs a human, and why.
+Open with `Goal: … · Done when: …` and whether it was met. One short line per
+step while it runs (`036-agent-reads-folder: review loop 2, 3 findings fixed`).
+At the end: the pull request link, the before and after pictures, and anything
+that waits for the owner.

@@ -1,28 +1,18 @@
 # factory
 
-Global `/factory` skill: spec → build → four parallel reviews → approve → merge,
-one git worktree per job. Adapted from
-[zazencodes' software-factory-claude-code](https://github.com/zazencodes/zazencodes-season-3/tree/main/src/software-factory-claude-code)
-without the dashboard (`/factory status` replaces it).
+Global `/factory` skill (rewritten 2026-12-29). One feature, or a file that
+lists several, goes through `/spec-specify`, `/spec-clarify`, `/spec-tasks`, a
+build by subagents, a review by a background Sonnet 5.6 session at high effort
+(at most 3 loops, brief in `reviewer.md`), `/spec-converge`, and ends as a pull
+request with before and after screenshots. The owner merges; the factory never
+does. One git worktree and branch per job, and the job's state is its spec
+folder `specs/NNN-slug/`.
 
-Changes from upstream:
+Before this date it was an adaptation of
+[zazencodes' software-factory-claude-code](https://github.com/zazencodes/zazencodes-season-3/tree/main/src/software-factory-claude-code):
+its own spec writer, four parallel reviewers and an approver that merged to
+`main` locally. Those agents are gone; see git history.
 
-- Agents are prefixed `factory-` so they don't collide with other global agents.
-- `factory/jobs/` is ignored through `.git/info/exclude`, so a repo's
-  `.gitignore` stays untouched.
-- The builder is resumed by the agent id stored in `job.json`, with a fresh
-  builder as fallback.
-- Merge fast-forwards local `main` to `origin/main` first, and never pushes.
-
-## Install on a machine
-
-```bash
-ln -s ../../.agents/skills/factory ~/.claude/skills/factory
-for f in ~/.agents/skills/factory/agents/*.md; do
-  ln -s "../../.agents/skills/factory/agents/$(basename "$f")" ~/.claude/agents/
-done
-npm i -g agent-browser && agent-browser install   # builder and UX/UI reviewers look at pages with it
-```
-
-A repo needs an `AGENTS.md` (or `CLAUDE.md`) that says how to set up a fresh
-checkout, start the dev server on a given port, and run tests, build and lint.
+A repo needs an `AGENTS.md`, `CLAUDE.md` or README that says how to set up a
+fresh checkout, start the app on a given port and run the tests, plus an
+`origin` on GitHub and a signed-in `gh` for the pull request.

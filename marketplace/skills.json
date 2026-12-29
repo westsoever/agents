@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26 22:40",
+ "generated": "2026-12-29 12:55",
  "source": "~/.agents/skills",
  "count": 59,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
@@ -90,7 +90,7 @@
   },
   {
    "name": "factory",
-   "description": "Run the software factory in the current git repo. Use when the user types /factory <feature>, /factory next, /factory status, /factory approve <job-id>, or /factory rework <job-id> <note>. The session that runs it becomes the orchestrator of the spec → build → review → approve loop.",
+   "description": "Run the software factory in the current git repo: one feature, or a file that lists several, goes through /spec-specify, /spec-clarify, /spec-tasks, a build by subagents, a review by a background Sonnet session, /spec-converge, and ends as a pull request with screenshots that the owner merges. Use when the user types /factory <feature or file>, /factory status, or /factory rework <NNN-slug> <note>, or says \"run this through the factory\" or \"build this list with the factory\".",
    "manual": false,
    "path": "~/.agents/skills/factory"
   },
