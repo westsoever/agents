@@ -38,7 +38,7 @@ When the owner refers to an earlier session, find it before asking: search `~/.c
 ## Fan out independent work (owner, 2026-12-29)
 When a task has 3 or more pieces that don't need each other's result (several specs, files to review, repos, research questions, list items), start one subagent per piece, all in one message, without being asked. This rule is the owner's standing request for subagents, so it wins over "when in doubt, don't spawn" in the tool's own text.
 - **Check at the start** of every task with more than one part: which parts are independent? Two large independent pieces also count.
-- **Do it yourself** when the whole job is a handful of tool calls, when each piece needs the previous one's result, or when the pieces edit the same files and can't be split by worktree.
+- **Do it yourself** when the whole job is about 5 tool calls or fewer, when each piece needs the previous one's result, or when the pieces edit the same files and can't be split by worktree.
 - **At most 3 at once** when they build, run tests or start servers (the MacBook has 8 GB); start the next when one finishes. Agents that only read, search or write text don't count towards this. A stricter repo or skill limit wins.
 - **Questions to the owner stay in the main session.** Subagents can't ask him; they return their questions and you ask.
 - **Brief** each one as in "Pass the intent on" below, check its result before you repeat it, and say in the report how many ran.

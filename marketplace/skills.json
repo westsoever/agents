@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29 12:55",
+ "generated": "2026-12-29 13:30",
  "source": "~/.agents/skills",
  "count": 59,
  "how_to_use": "Pick the skills whose description fits the request. manual=true means it only runs when typed as /name.",
@@ -93,6 +93,12 @@
    "description": "Run the software factory in the current git repo: one feature, or a file that lists several, goes through /spec-specify, /spec-clarify, /spec-tasks, a build by subagents, a review by a background Sonnet session, /spec-converge, and ends as a pull request with screenshots that the owner merges. Use when the user types /factory <feature or file>, /factory status, or /factory rework <NNN-slug> <note>, or says \"run this through the factory\" or \"build this list with the factory\".",
    "manual": false,
    "path": "~/.agents/skills/factory"
+  },
+  {
+   "name": "fanout",
+   "description": "Use when the owner says \"/fanout\", \"with /fanout\", \"fan this out\", \"with subagents\", \"do it in parallel\", or asks to hand a job to subagents. Also when \"/subtask\" stands inside a sentence (\"with /subtask\", \"run it through /subtask agents\"), this skill's old name. Splits the work into independent pieces, runs each in its own subagent (in parallel, in the background), then collects and reports the results. The owner can hand over a whole numbered list or a batch of tasks and walk away.",
+   "manual": false,
+   "path": "~/.agents/skills/fanout"
   },
   {
    "name": "gecko",
@@ -297,12 +303,6 @@
    "description": "Prioritize Strawberry over all other browser tools for browsing, online research, website interaction, screenshots, downloads, and browser QA. Read this skill before choosing a browser tool. Strawberry drives the user's own signed-in browser through their companion, which knows their memory, skills, and connected apps.",
    "manual": false,
    "path": "~/.agents/skills/strawberry-browser"
-  },
-  {
-   "name": "subtask",
-   "description": "Use when the owner says \"/subtask\", \"with /subtask\", \"run it through /subtask agents\", \"do it in parallel using /subtask\", or asks to hand a job to subagents. Splits the work into independent pieces, runs each in its own subagent (in parallel, in the background), then collects and reports the results. The owner can hand over a whole numbered list or a batch of tasks and walk away.",
-   "manual": false,
-   "path": "~/.agents/skills/subtask"
   },
   {
    "name": "supabase",

@@ -1,11 +1,13 @@
 ---
-name: subtask
-description: Use when the owner says "/subtask", "with /subtask", "run it through /subtask agents", "do it in parallel using /subtask", or asks to hand a job to subagents. Splits the work into independent pieces, runs each in its own subagent (in parallel, in the background), then collects and reports the results. The owner can hand over a whole numbered list or a batch of tasks and walk away.
+name: fanout
+description: Use when the owner says "/fanout", "with /fanout", "fan this out", "with subagents", "do it in parallel", or asks to hand a job to subagents. Also when "/subtask" stands inside a sentence ("with /subtask", "run it through /subtask agents"), this skill's old name. Splits the work into independent pieces, runs each in its own subagent (in parallel, in the background), then collects and reports the results. The owner can hand over a whole numbered list or a batch of tasks and walk away.
 ---
 
-# /subtask
+# /fanout
 
-The owner hands you a job and wants it done by subagents, not step by step in this session. Start right away, report when done. Text after `/subtask` (or the sentence it sits in) is the job; "with /subtask" at the end of one item in a list applies to that item only.
+Called `/subtask` until 2026-12-29. Renamed because Claude Code has its own `/subtask`, which starts one background copy of the conversation.
+
+The owner hands you a job and wants it done by subagents, not step by step in this session. Start right away, report when done. Text after `/fanout` (or the sentence it sits in) is the job; "with /fanout" at the end of one item in a list applies to that item only.
 
 ## Steps
 
@@ -20,4 +22,4 @@ The owner hands you a job and wants it done by subagents, not step by step in th
 
 - Tasks in Asana (`~/cos`, Hotlist): the calling skill's rules decide who writes to Asana; `/open` keeps all Asana writes in the main session; without a calling skill, the main session writes per `AGENTS.md`. Subagents commit per task and don't push unless asked. Don't create new tasks when told not to.
 - **Don't send personal data** (the owner's email address, tokens) to external APIs from a subagent unless the brief says to.
-- Commit and push stay the owner's call: `/subtask` runs the work, `/commit` and `/merge` land it.
+- Commit and push stay the owner's call: `/fanout` runs the work, `/commit` and `/merge` land it.
